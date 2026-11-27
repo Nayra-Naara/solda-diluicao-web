@@ -1,0 +1,42 @@
+from sqlmodel import Session, select
+from fastapi import HTTPException
+from pwdlib import PasswordHash
+
+from app.modules.user.models import User
+from app.modules.user.schemas import Cadastro, Login
+from app.services.authentication import gerar_token
+
+
+password_hash = PasswordHash.recommended()
+
+
+def cadastrar_usuario(session: Session, cadastro: Cadastro):
+
+    consulta = select(User).where(User.user == cadastro.user)
+
+    usuario = session.exec(consulta).first()
+
+    if usuario is not None:
+        raise HTTPException(status_code=409, detail="Usuário já cadastrado")
+
+    novo_usuario = User(
+        user=cadastro.user,
+        senha_hash=password_hash.hash(cadastro.senha)
+    )
+
+    session.add(novo_usuario)  
+    session.commit()
+
+    return {"message": "Usuário cadastrado com sucesso!"}
+
+
+def login_usuario(session: Session, login: Login):
+
+    consulta = select(User).where(User.user == login.user)
+
+    usuario = session.exec(consulta).first()
+
+    if not usuario or not password_hash.verify(login.senha, usuario.senha_hash):
+        raise HTTPException(status_code=401, detail="Credenciais inválidas.")
+
+    return {"message": "Login realizado com sucesso!", "token": gerar_token(usuario.id)}
