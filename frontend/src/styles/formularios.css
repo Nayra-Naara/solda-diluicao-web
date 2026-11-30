@@ -1,0 +1,194 @@
+/*formulários*/
+
+.main-content {
+  flex: 1;
+  min-height: calc(100vh - 85px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 45px 20px;
+
+  background: linear-gradient(
+    115deg,
+    #891D25 0%,
+    #D52D20 48%,
+    #FF794C 100%
+  );
+}
+
+/*card*/
+
+.login-card {
+  width: 100%;
+  max-width: 430px;
+  padding: 40px 38px;
+
+  background-color: #F4F4F4;
+  border-radius: 17px;
+
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+
+  animation: aparecer 0.5s ease;
+}
+
+.login-card h2 {
+  margin-bottom: 30px;
+
+  color: #FF4938;
+  font-size: 34px;
+  font-weight: 500;
+}
+
+/*campos de entrada*/
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 21px;
+}
+
+.form-group label {
+  margin-bottom: 8px;
+
+  color: #FF4938;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form-group input {
+  width: 100%;
+  height: 47px;
+  padding: 0 15px;
+
+  background-color: transparent;
+  border: 1.5px solid #FF4938;
+  border-radius: 25px;
+
+  color: #333;
+  outline: none;
+
+  transition: border-color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.form-group input::placeholder {
+  color: #FF806D;
+}
+
+.form-group input:focus {
+  border-color: #FF7950;
+  box-shadow: 0 0 0 4px rgba(255, 73, 56, 0.15);
+}
+
+/*campo de senha*/
+
+.password-field {
+  position: relative;
+}
+
+.password-field input {
+  padding-right: 85px;
+}
+
+.show-password {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+
+  transform: translateY(-50%);
+
+  border: none;
+  background: transparent;
+
+  color: #B52C28;
+  font-size: 12px;
+  font-weight: bold;
+
+  transition: color 0.3s ease;
+}
+
+.show-password:hover {
+  color: #FF7950;
+}
+
+/*botão principal*/
+
+.btn-login {
+  display: block;
+  width: 200px;
+  min-height: 54px;
+
+  margin: 40px auto 0;
+
+  border: none;
+  border-radius: 20px;
+
+  background-color: #FF7950;
+  color: white;
+
+  font-size: 18px;
+  font-weight: bold;
+
+  transition: background-color 0.3s ease,
+              transform 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.btn-login:hover {
+  background-color: #ED6048;
+  transform: translateY(-3px);
+  box-shadow: 0 7px 15px rgba(223, 89, 75, 0.3);
+}
+
+.btn-login:active {
+  transform: scale(0.97);
+  box-shadow: none;
+}
+
+/*opção de cadastro ou retorno ao login*/
+
+.register-area {
+  margin-top: 25px;
+  text-align: center;
+}
+
+.register-area p {
+  margin-bottom: 9px;
+  color: #555;
+  font-size: 14px;
+}
+
+.btn-register {
+  border: none;
+  background: transparent;
+
+  color: #B5252B;
+  font-size: 14px;
+  font-weight: bold;
+
+  transition: color 0.3s ease,
+              transform 0.3s ease;
+}
+
+.btn-register:hover {
+  color: #F47735;
+  transform: translateY(-2px);
+  text-decoration: underline;
+}
+
+/*ajustes para telas menores*/
+
+@media (max-width: 600px) {
+  .main-content {
+    min-height: calc(100vh - 75px);
+    padding: 30px 16px;
+  }
+
+  .login-card {
+    padding: 32px 23px;
+  }
+
+  .login-card h2 {
+    font-size: 29px;
+  }
+}

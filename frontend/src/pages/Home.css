@@ -1,0 +1,373 @@
+/*página inicial*/
+
+.home-content {
+  flex: 1;
+  min-height: calc(100vh - 85px);
+  padding: 45px 5.3%;
+
+  display: flex;
+  align-items: center;
+
+  background: linear-gradient(
+    110deg,
+    #891D25 0%,
+    #F52F1E 48%,
+    #FF794C 100%
+  );
+}
+
+/*organização da área principal*/
+
+.hero {
+  width: 100%;
+
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: 55px;
+}
+
+/*texto de apresentação*/
+
+.hero-text {
+  color: white;
+}
+
+.hero-tag {
+  min-width: 280px;
+  padding: 9px 20px;
+  margin-bottom: 40px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 30px;
+  background-color: #EAD8AD;
+
+  color: #242424;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 0.3px;
+}
+
+.hero-text h1 {
+  margin-bottom: 35px;
+
+  color: white;
+  font-size: clamp(38px, 4.5vw, 66px);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.hero-text p {
+  max-width: 490px;
+  margin-bottom: 40px;
+
+  color: white;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+/*botões da página inicial*/
+
+.hero-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.btn-primary,
+.btn-secondary {
+  min-height: 54px;
+  padding: 0 20px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+
+  border-radius: 19px;
+
+  font-size: 15px;
+  font-weight: bold;
+
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+.btn-primary {
+  border: 1px solid #FF7950;
+  background-color: #FF7950;
+  color: white;
+}
+
+.btn-primary:hover {
+  border-color: #FF593C;
+  background-color: #FF593C;
+
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.btn-secondary {
+  border: 1px solid white;
+  background-color: transparent;
+  color: white;
+}
+
+.btn-secondary:hover {
+  background-color: white;
+  color: #BD3025;
+  transform: translateY(-4px);
+}
+
+.btn-primary:active,
+.btn-secondary:active {
+  transform: scale(0.97);
+}
+
+/*icone dos botões*/
+
+.button-arrow {
+  width: 22px;
+  height: 22px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 2px solid currentColor;
+  border-radius: 50%;
+
+  font-size: 15px;
+}
+
+/*ilustração*/
+
+.weld-card {
+  width: 100%;
+  max-width: 580px;
+  padding: 25px;
+
+  justify-self: end;
+
+  border: 1px solid #444;
+  border-radius: 17px;
+
+  background-color: #1B1B1B;
+  color: white;
+
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5);
+}
+
+.diagram-header {
+  display: flex;
+  justify-content: space-between;
+
+  margin-bottom: 26px;
+
+  font-size: 10px;
+  font-weight: bold;
+}
+
+/*grade do desenho*/
+
+.weld-diagram {
+  height: 313px;
+  position: relative;
+  overflow: hidden;
+
+  border: 1px solid #393939;
+
+  background-image:
+    linear-gradient(#393939 1px, transparent 1px),
+    linear-gradient(90deg, #393939 1px, transparent 1px);
+
+  background-size: 47px 43px;
+}
+
+/*metal base*/
+
+.base-metal {
+  position: absolute;
+  top: 48%;
+  left: 4%;
+  right: 4%;
+  height: 37%;
+  z-index: 1;
+
+  padding: 14px;
+
+  display: flex;
+  align-items: end;
+
+  background-color: rgba(135, 34, 42, 0.75);
+
+  font-size: 12px;
+}
+
+/*região de reforço e metal fundido*/
+
+.weld-area {
+  position: absolute;
+  top: 24%;
+  left: 23%;
+  width: 54%;
+  height: 46%;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  border-radius: 50% 50% 50% 50% / 100% 100% 55% 55%;
+
+  background: linear-gradient(
+    to bottom,
+    #FF7950 0%,
+    #FF7950 50%,
+    #EAD8AD 50%,
+    #EAD8AD 100%
+  );
+}
+
+.ar-label,
+.ab-label {
+  position: absolute;
+
+  color: #242424;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.ar-label {
+  top: 19%;
+}
+
+.ab-label {
+  bottom: 19%;
+}
+
+/*identificação do reforço*/
+
+.weld-reference {
+  position: absolute;
+  top: 9%;
+  right: 27%;
+  z-index: 3;
+
+  font-size: 11px;
+}
+
+.weld-reference::after {
+  content: "";
+
+  position: absolute;
+  top: 20px;
+  left: 13px;
+
+  width: 35px;
+  height: 27px;
+
+  border-right: 1px solid #FF7950;
+  border-bottom: 1px solid #FF7950;
+
+  transform: skew(-40deg);
+}
+
+/*legenda*/
+
+.diagram-legend {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+
+  margin-top: 16px;
+
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.diagram-legend span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.diagram-legend i {
+  width: 9px;
+  height: 9px;
+
+  display: inline-block;
+
+  border-radius: 2px;
+}
+
+.legend-orange {
+  background-color: #FF7950;
+}
+
+.legend-beige {
+  background-color: #EAD8AD;
+}
+
+/*responsividade*/
+
+@media (max-width: 1000px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .weld-card {
+    justify-self: center;
+  }
+
+  .home-content {
+    padding: 55px 7%;
+  }
+}
+
+@media (max-width: 600px) {
+  .home-content {
+    padding: 40px 7%;
+  }
+
+  .hero-text h1 {
+    font-size: 38px;
+  }
+
+  .hero-text p {
+    font-size: 15px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    width: 100%;
+  }
+
+  .weld-card {
+    padding: 14px;
+  }
+
+  .weld-diagram {
+    height: 230px;
+    background-size: 35px 33px;
+  }
+
+  .diagram-legend {
+    flex-direction: column;
+  }
+
+  .explanation {
+    padding: 50px 7%;
+  }
+}
