@@ -1,0 +1,339 @@
+/*página de explicação*/
+
+.explicacao-page {
+  flex: 1;
+  min-height: calc(100vh - 85px);
+  padding: 50px 5.3% 60px;
+
+  background-color: #F8FBFA;
+  color: #202020;
+}
+
+/*introdução e fórmula*/
+
+.explicacao-intro {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 7.5%;
+
+  margin-bottom: 95px;
+}
+
+.section-label {
+  display: block;
+  margin-bottom: 17px;
+
+  color: #454545;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+/*texto principal*/
+
+.explicacao-texto h1 {
+  margin-bottom: 20px;
+
+  color: #202020;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.explicacao-texto > p {
+  max-width: 450px;
+  margin-bottom: 30px;
+
+  color: #555;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/*fórmula*/
+
+.formula-card {
+  width: 100%;
+  max-width: 620px;
+  min-height: 124px;
+  padding: 16px 24px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  border-radius: 11px;
+  background-color: #FF9275;
+  color: #171717;
+}
+
+.formula-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.formula-symbol,
+.formula-times {
+  font-size: 27px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.fraction {
+  min-width: 200px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.fraction-line {
+  width: 100%;
+  height: 1px;
+  margin: 2px 0;
+
+  background-color: #333;
+}
+
+.formula-legend {
+  margin-top: 11px;
+
+  font-size: 11px;
+  color: #36302E;
+}
+
+/*etapas das análises*/
+
+.explicacao-etapas {
+  padding-top: 0;
+}
+
+.etapas-lista {
+  display: flex;
+  flex-direction: column;
+}
+
+.etapa-item {
+  min-height: 98px;
+  padding: 19px 0;
+
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+
+  border-bottom: 1px solid #E3E6E3;
+}
+
+.etapa-item:last-child {
+  border-bottom: none;
+}
+
+/*número de cada etapa*/
+
+.etapa-numero {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  background-color: #FF9275;
+
+  color: #171717;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/*texto de cada etapa*/
+
+.etapa-texto h2 {
+  margin-bottom: 9px;
+
+  color: #222;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.etapa-texto p {
+  color: #555;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/*escolher modalidades*/
+
+.calculo-cta {
+  min-height: 170px;
+  padding: 28px 32px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+
+  border-radius: 13px;
+
+  background: linear-gradient(
+    110deg,
+    #891D25 0%,
+    #F52F1E 48%,
+    #FF794C 100%
+  );
+
+  color: white;
+}
+
+/*texto*/
+
+.cta-texto > span {
+  display: block;
+  margin-bottom: 16px;
+
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.cta-texto h2 {
+  margin-bottom: 19px;
+
+  color: white;
+  font-size: 34px;
+  font-weight: 500;
+}
+
+.cta-texto p {
+  color: white;
+  font-size: 14px;
+}
+
+/*botão*/
+
+.cta-button {
+  min-width: 328px;
+  min-height: 58px;
+  padding: 0 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  border: none;
+  border-radius: 20px;
+
+  background-color: #FFF;
+  color: #FF4B00;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  transition: all 0.3s ease;
+}
+
+.cta-button:hover {
+  background-color: #FFE8DF;
+  transform: translateY(-3px);
+  box-shadow: 0 7px 18px rgba(0, 0, 0, 0.18);
+}
+
+.cta-button:active {
+  transform: scale(0.97);
+}
+
+/*icone do botão*/
+
+.cta-arrow {
+  width: 30px;
+  height: 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 3px solid #FF4B00;
+  border-radius: 50%;
+
+  font-size: 19px;
+}
+
+/*responsividade*/
+
+@media (max-width: 1000px) {
+  .explicacao-intro {
+    grid-template-columns: 1fr;
+    gap: 45px;
+    margin-bottom: 55px;
+  }
+
+  .calculo-cta {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 600px) {
+  .explicacao-page {
+    padding: 35px 5% 45px;
+  }
+
+  .explicacao-texto h1 {
+    font-size: 29px;
+  }
+
+  .formula-card {
+    padding: 16px;
+  }
+
+  .formula-content {
+    gap: 10px;
+  }
+
+  .formula-symbol,
+  .formula-times {
+    font-size: 19px;
+  }
+
+  .fraction {
+    min-width: 105px;
+    font-size: 19px;
+  }
+
+  .formula-legend {
+    font-size: 9px;
+  }
+
+  .etapa-item {
+    gap: 15px;
+  }
+
+  .etapa-texto h2 {
+    font-size: 17px;
+  }
+
+  .etapa-texto p {
+    font-size: 13px;
+  }
+
+  .calculo-cta {
+    padding: 25px 20px;
+  }
+
+  .cta-texto h2 {
+    font-size: 26px;
+  }
+
+  .cta-button {
+    width: 100%;
+    min-width: 0;
+    font-size: 14px;
+  }
+}

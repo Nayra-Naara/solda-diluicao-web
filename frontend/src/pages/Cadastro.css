@@ -1,0 +1,36 @@
+
+/*tela de cadastro*/
+
+.cadastro-card {
+  max-width: 460px;
+  padding-top: 32px;
+  padding-bottom: 32px;
+}
+
+.cadastro-card h2 {
+  margin-bottom: 25px;
+}
+
+.cadastro-card .form-group {
+  margin-bottom: 15px;
+}
+
+.cadastro-card .btn-login {
+  margin-top: 25px;
+}
+
+.cadastro-card .register-area {
+  margin-top: 22px;
+}
+
+/*ajustes para telas menores*/
+
+@media (max-width: 600px) {
+  .cadastro-card {
+    padding: 28px 22px;
+  }
+
+  .cadastro-card h2 {
+    font-size: 27px;
+  }
+}

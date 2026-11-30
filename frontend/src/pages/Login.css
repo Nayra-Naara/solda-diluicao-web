@@ -1,0 +1,23 @@
+/*tela de login*/
+
+.login-card {
+  max-width: 430px;
+}
+
+/*espaçamento do formulário*/
+
+.login-card form {
+  width: 100%;
+}
+
+/*ajuste do botão de acesso*/
+
+.login-card .btn-login {
+  margin-top: 40px;
+}
+
+/*opção para novos usuários*/
+
+.login-card .register-area {
+  margin-top: 25px;
+}
