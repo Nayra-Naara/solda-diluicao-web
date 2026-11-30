@@ -1,0 +1,55 @@
+/*configurações gerais*/
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #252525;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/*animação de entrada - formulários*/
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/*destaque de acessibilidade ao navegar pelo teclado*/
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 3px solid #A51E24;
+  outline-offset: 3px;
+}
