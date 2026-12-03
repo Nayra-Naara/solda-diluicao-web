@@ -2,16 +2,20 @@ import "./Header.css";
 
 export default function Header({
   telaAtual,
+  usuarioLogado,
   onInicio,
   onModos,
   onExplicacao,
   onGaleria,
   onLogin,
+  onLogout,
 }) {
   return (
     <header className = "header">
 
+      {/* Identidade visual */}
       <div className = "header-logo">
+
         <div className = "logo-symbol">
           <span></span>
           <span></span>
@@ -24,8 +28,10 @@ export default function Header({
         <span className = "logo-description">
           TAXA DE SOLDAGEM
         </span>
+
       </div>
 
+      {/*navegação principal*/}
       <nav className = "header-nav">
 
         <button
@@ -36,7 +42,7 @@ export default function Header({
         </button>
 
         <button
-          className = {`nav-home ${telaAtual === "login" || telaAtual === "cadastro" ? "nav-active" : ""}`}
+          className = {`nav-home ${telaAtual === "modos" ? "nav-active" : ""}`}
           onClick = {onModos}
         >
           Modos de cálculo
@@ -56,15 +62,18 @@ export default function Header({
           Galeria
         </button>
 
+        {/*botão de acesso ou saída*/}
         <button
-          className = {`nav-login ${telaAtual === "login" ? "nav-active" : ""}`}
-          onClick = {onLogin}
+          className = "nav-login"
+          onClick = {usuarioLogado ? onLogout : onLogin}
         >
-          Log in
-          <span className="nav-arrow">➜</span>
+          {usuarioLogado ? "Log out" : "Log in"}
+
+          <span className = "nav-arrow">➜</span>
         </button>
 
       </nav>
+
     </header>
   );
 }

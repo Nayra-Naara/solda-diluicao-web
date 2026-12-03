@@ -6,18 +6,55 @@ import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Cadastro from "./pages/Cadastro";
 import Explicacao from "./pages/Explicacao";
+import ModosCalculo from "./pages/ModosCalculo";
+
+import "./index.css";
 
 function App() {
   const [tela, setTela] = useState("home");
 
-  function handleLogin(usuario, senha) {
-    alert(
-      `Olá, ${usuario}! A autenticação ainda precisa ser conectada ao back-end.`
-    );
+  // estado temporário de autenticação
+  const [usuarioLogado, setUsuarioLogado] = useState(
+    () => sessionStorage.getItem("solda-auth") === "true"
+  );
+
+  // abre os modos somente para usuários autenticados
+  function acessarModos() {
+    if (usuarioLogado) {
+      setTela("modos");
+    } else {
+      setTela("login");
+    }
   }
 
+  // executado após o formulário de login
+  function entrar(usuario, senha) {
+    // autenticação demonstrativa.
+    // será substituída pela validação no back-end.
+    if (usuario && senha) {
+      setUsuarioLogado(true);
+      sessionStorage.setItem("solda-auth", "true");
+      setTela("modos");
+    }
+  }
+
+  // sai da sessão
   function sair() {
+    setUsuarioLogado(false);
+    sessionStorage.removeItem("solda-auth");
     setTela("home");
+  }
+
+  // seleciona uma modalidade (mas não tá abrindo ainda)
+  function selecionarModalidade(modalidade) {
+    if (!usuarioLogado) {
+      setTela("login");
+      return;
+    }
+
+    alert(
+      `Modalidade ${modalidade} selecionada. A funcionalidade de cálculo será implementada depois.`
+    );
   }
 
   return (
@@ -25,24 +62,25 @@ function App() {
 
       <Header
         telaAtual = {tela}
+        usuarioLogado = {usuarioLogado}
         onInicio = {() => setTela("home")}
-        onModos = {() => setTela("login")}
+        onModos = {acessarModos}
         onExplicacao = {() => setTela("explicacao")}
         onGaleria = {() => setTela("galeria")}
         onLogin = {() => setTela("login")}
+        onLogout = {sair}
       />
 
       {tela === "home" && (
         <Home
-          onCalcular = {() => setTela("login")}
-          onExplicacao={() => setTela("explicacao")}
+          onCalcular = {acessarModos}
         />
       )}
 
       {tela === "login" && (
         <Login
           onCadastro = {() => setTela("cadastro")}
-          onLogin = {handleLogin}
+          onLogin = {entrar}
         />
       )}
 
@@ -54,7 +92,13 @@ function App() {
 
       {tela === "explicacao" && (
         <Explicacao
-          onCalcular = {() => setTela("login")}
+          onCalcular = {acessarModos}
+        />
+      )}
+
+      {tela === "modos" && usuarioLogado && (
+        <ModosCalculo
+          onSelecionar = {selecionarModalidade}
         />
       )}
 

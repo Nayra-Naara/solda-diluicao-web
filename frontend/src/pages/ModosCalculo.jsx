@@ -25,7 +25,7 @@ export default function ModosCalculo({ onSelecionar }) {
   return (
     <main className = "modos-page">
 
-      {/*apresentação da pág*/}
+      {/*apresentação da página*/}
       <section className = "modos-intro">
         <span className = "modos-label">
           TRÊS CAMINHOS. O MESMO OBJETIVO.
