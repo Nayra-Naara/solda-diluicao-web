@@ -103,28 +103,13 @@
   border: none;
   border-radius: 30px;
 
-  background-color: white;
-  color: #222;
+  background-color: #FF4B23;
+  color: white;
   font-weight: 600;
 
   transition: all 0.3s ease;
-}
 
-.nav-login:hover {
-  background-color: #FFE9DF;
-  color: #FF4B23;
-  transform: translateY(-2px);
-}
-
-.nav-login.nav-active {
-  background-color: #FF4B23;
-  color: #FFFFFF;
-  border-color: #FF4B23;
-}
-
-/*icone circular*/
-
-.nav-arrow {
+  .nav-arrow {
   width: 23px;
   height: 23px;
 
@@ -132,10 +117,89 @@
   align-items: center;
   justify-content: center;
 
-  border: 2px solid #FF4B00;
+  border: 2px solid white;
   border-radius: 50%;
 
+  color: white;
+ }
+
+}
+
+.nav-login:hover {
+  background-color: #FFE9DF;
+  color: #FF754C;
+  transform: translateY(-2px);
+
+  .nav-arrow {
+  width: 23px;
+  height: 23px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 2px solid #FF754C;
+  border-radius: 50%;
+
+  color: #FF754C;
+ }
+
+}
+
+.nav-login.nav-active {
+  background-color: #FFFFFF;
+  color: #FF4B23;
+  border-color: #FFFFFF;
+
+  .nav-arrow {
+  width: 23px;
+  height: 23px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 2px solid #FF4B23;
+  border-radius: 50%;
+
+  color: #FF4B23;
+  }
+
+}
+
+/*item selecionado no menu*/
+
+.header-nav .nav-active {
   color: #FF4B00;
+}
+
+/*interação dos botões*/
+
+.header-nav button:active {
+  transform: scale(0.96);
+}
+
+.header-nav button:focus-visible {
+  outline: 2px solid #FF7950;
+  outline-offset: 4px;
+}
+
+/*ajustes para telas menores*/
+
+@media (max-width: 1000px) {
+  .header {
+    height: auto;
+    min-height: 85px;
+    padding-top: 15px;
+    padding-bottom: 15px;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .header-nav {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
 }
 
 /*resposividade*/
