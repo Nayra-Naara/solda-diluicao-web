@@ -5,7 +5,9 @@ from app.modules.user.schemas import Cadastro, Login
 from app.modules.user.service import cadastrar_usuario, login_usuario
 
 
-router = APIRouter()
+router = APIRouter(
+    tags=["Usuários"]
+)
 
 
 # Cadastro
