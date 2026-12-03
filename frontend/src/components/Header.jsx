@@ -7,6 +7,8 @@ export default function Header({
   onExplicacao,
   onGaleria,
   onLogin,
+  autenticado,
+  onSair
 }) {
   return (
     <header className = "header">
@@ -58,10 +60,10 @@ export default function Header({
 
         <button
           className = {`nav-login ${telaAtual === "login" ? "nav-active" : ""}`}
-          onClick = {onLogin}
+          onClick = {autenticado ? onSair : onLogin}
         >
-          Log in
-          <span className="nav-arrow">➜</span>
+          {autenticado ? "Sair" : "Log in"}
+          <span className = "nav-arrow">➜</span>
         </button>
 
       </nav>

@@ -34,3 +34,5 @@ scikit-image
 segment-anything==1.0
 torch==2.5.1+cu121
 torchvision==0.20.1+cu121
+email-validator==2.4.0
+dnspython==2.9.2

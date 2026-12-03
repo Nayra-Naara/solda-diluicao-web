@@ -7,16 +7,37 @@ import Login from "./pages/Login";
 import Cadastro from "./pages/Cadastro";
 import Explicacao from "./pages/Explicacao";
 
+import { loginUsuario } from "./services/auth";
+
 function App() {
   const [tela, setTela] = useState("home");
 
-  function handleLogin(usuario, senha) {
-    alert(
-      `Olá, ${usuario}! A autenticação ainda precisa ser conectada ao back-end.`
-    );
+  const [autenticado, setAutenticado] = useState(
+    () => !!sessionStorage.getItem("token")
+  );
+
+  async function handleLogin(usuario, senha) {
+    try {
+      const resposta = await loginUsuario(usuario, senha);
+
+      sessionStorage.setItem("token", resposta.token);
+
+      setAutenticado(true);
+
+      alert(resposta.message);
+
+      setTela("home");
+
+    } catch (erro) {
+      alert(erro.message);
+    }
   }
 
   function sair() {
+    sessionStorage.removeItem("token");
+
+    setAutenticado(false);
+
     setTela("home");
   }
 
@@ -28,8 +49,10 @@ function App() {
         onInicio = {() => setTela("home")}
         onModos = {() => setTela("login")}
         onExplicacao = {() => setTela("explicacao")}
-        onGaleria = {() => setTela("galeria")}
+        onGaleria = {() => setTela(autenticado ? "galeria" : "login")}
         onLogin = {() => setTela("login")}
+        autenticado = {autenticado}
+        onSair = {sair}
       />
 
       {tela === "home" && (

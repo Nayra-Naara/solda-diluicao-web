@@ -8,10 +8,10 @@ from app.modules.user.service import cadastrar_usuario, login_usuario
 router = APIRouter()
 
 
-# Cadastro 
+# Cadastro
 @router.post("/cadastro", status_code=201)
 def rota_cadastro(session: SessionDep, cadastro: Cadastro):
-    
+
     return cadastrar_usuario(session, cadastro)
 
 
