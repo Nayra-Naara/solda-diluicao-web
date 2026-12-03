@@ -1,7 +1,12 @@
 import numpy as np
 import cv2
 
-def semente(imagem: np.ndarray) -> tuple[int, int, np.ndarray]:
+from app.modules.dilution.constants import ( COR_METAL_BASE, COR_REFORCO  )
+
+def semente(
+    imagem: np.ndarray,
+    img_crop: np.ndarray
+) -> tuple[int, int, np.ndarray]:
     # Semente
     kernel = np.ones((3, 3), np.uint8)
     fol_fechada = cv2.morphologyEx(imagem, cv2.MORPH_CLOSE, kernel)
@@ -35,23 +40,14 @@ def semente(imagem: np.ndarray) -> tuple[int, int, np.ndarray]:
     y = int(centroids[maior_label][1])
 
     # Converter para imagem colorida
-    img_semente = cv2.cvtColor(imagem, cv2.COLOR_GRAY2BGR)
-
-    # Desenhar o círculo da região de busca
-    cv2.circle(
-        img_semente,
-        (centro_x, centro_y),
-        raio,
-        (255, 0, 0),
-        2
-    )
+    img_semente = cv2.cvtColor(img_crop.copy(), cv2.COLOR_GRAY2BGR)
 
     # Desenhar a semente encontrada
     cv2.circle(
         img_semente,
         (x, y),
         5,
-        (0, 0, 255),
+        COR_REFORCO,
         -1
     )
 

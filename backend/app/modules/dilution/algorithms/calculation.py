@@ -1,6 +1,11 @@
 import numpy as np
 import cv2
 
+from app.modules.dilution.constants import (
+    COR_REFORCO,
+    COR_METAL_BASE_FUNDIDO,
+    COR_METAL_BASE
+)
 
 def calculo_da_taxa(
         area_cima: float, 
@@ -50,15 +55,15 @@ def calculo_das_areas(imagem: np.ndarray, mask: np.ndarray,
         resultado_taxa,
         ponto_esq,
         ponto_dir,
-        (0, 0, 255),
-        1
+        COR_REFORCO,
+        2
     )
 
     cv2.circle(
         resultado_taxa,
         ponto_esq,
         4,
-        (0, 255, 0),
+        COR_METAL_BASE_FUNDIDO,
         -1
     )
 
@@ -66,7 +71,7 @@ def calculo_das_areas(imagem: np.ndarray, mask: np.ndarray,
         resultado_taxa,
         ponto_dir,
         4,
-        (0, 255, 0),
+        COR_METAL_BASE_FUNDIDO,
         -1
     )
 
@@ -88,11 +93,11 @@ def calculo_das_areas(imagem: np.ndarray, mask: np.ndarray,
         if y < y_reta:
 
             area_cima += 1
-            overlay[y, x] = (255, 0, 0)
+            overlay[y, x] = COR_REFORCO
 
         else:
 
             area_baixo += 1
-            overlay[y, x] = (0, 255, 0)
+            overlay[y, x] = COR_METAL_BASE_FUNDIDO
 
     return area_cima, area_baixo, resultado_taxa, overlay

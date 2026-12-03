@@ -1,74 +1,53 @@
 from sqlmodel import Session, select
-from fastapi import UploadFile, HTTPException
+from fastapi import HTTPException, UploadFile
 from fastapi.responses import FileResponse
-from pathlib import Path
 from uuid import uuid4
+from datetime import datetime, timezone
+
 import cv2
 import numpy as np
+import shutil
 
 from app.modules.dilution.models import Dilution
-from app.modules.dilution.schemas import DilutionResponse, ManualRequest, SemiAutomaticRequest, AutomaticRequest
-from app.modules.dilution.constants import PASTA_PROCESSADAS, METODOS_PERMITIDOS
-from app.modules.image.models import Image
-from app.modules.dilution.algorithms.calculation import calculo_da_taxa
 
+from app.modules.dilution.schemas import (
+    DilutionResponse,
+    ManualRequest,
+    SemiAutomaticRequest,
+    AutomaticRequest
+)
+
+from app.modules.dilution.constants import (
+    PASTA_PROCESSADAS,
+    METODOS_PERMITIDOS,
+    IMAGENS_POR_METODO,
+    COR_REFORCO
+)
+
+from app.modules.image.models import Image
 from app.modules.image.constants import PASTA_IMAGENS
 
 from app.modules.dilution.algorithms.preprocessing import resize, remover_ruido
 from app.modules.dilution.algorithms.enhancement import log, fol
 from app.modules.dilution.algorithms.seed import semente
 from app.modules.dilution.algorithms.segmentation import segmentar_solda
-from app.modules.dilution.algorithms.line import encontrar_linha, calculo_das_areas
+from app.modules.dilution.algorithms.line import encontrar_linha
+
+from app.modules.dilution.algorithms.calculation import (
+    calculo_da_taxa,
+    calculo_das_areas
+)
 
 
-
-def calculo_manual (
-        session: Session,
-        dados: ManualRequest,
-        user_id: int,
-) -> DilutionResponse:
-
-    consulta = select(Image).where(
-        Image.id == dados.image_id,
-        Image.user_id == user_id
-    )
-
-    imagem = session.exec(consulta).first()
-
-    if imagem is None:
-        raise HTTPException(status_code=404, detail="Image não encontrada.")
-
-    area_baixo = dados.area_baixo
-    area_cima = dados.area_cima
-
-    try:
-        taxa = calculo_da_taxa(area_cima, area_baixo)
-    
-    except ValueError as erro:
-        raise HTTPException(status_code=400, detail=str(erro))
-    
-    nova_diluicao = Dilution(
-        image_id=dados.image_id,
-        metodo="manual",
-        area_baixo=area_baixo,
-        area_cima=area_cima,
-        taxa=taxa
-    )
-
-    session.add(nova_diluicao)
-    session.commit()
-    session.refresh(nova_diluicao)
-
-    return DilutionResponse.model_validate(nova_diluicao)
-
-
-
-def calculo_semiautomatico(
+def calculo_manual(
     session: Session,
-    dados: SemiAutomaticRequest,
-    user_id: int
+    dados: ManualRequest,
+    imagem_desenhada: UploadFile,
+    user_id: int,
+    atualizar: bool = False
 ) -> DilutionResponse:
 
+    # Verificação da imagem original
     consulta = select(Image).where(
         Image.id == dados.image_id,
         Image.user_id == user_id
@@ -82,6 +61,210 @@ def calculo_semiautomatico(
             detail="Imagem não encontrada."
         )
 
+    # Verificação de análise existente
+    consulta = select(Dilution).where(
+        Dilution.image_id == dados.image_id,
+        Dilution.metodo == "manual"
+    )
+
+    analise = session.exec(consulta).first()
+
+    if analise is not None and not atualizar:
+        raise HTTPException(
+            status_code=409,
+            detail="Esta imagem já possui uma análise por este método."
+        )
+
+    if analise is None and atualizar:
+        raise HTTPException(
+            status_code=404,
+            detail="Análise não encontrada."
+        )
+
+    # Leitura da imagem desenhada
+    tamanho_maximo = 10 * 1024 * 1024
+
+    conteudo = imagem_desenhada.file.read(tamanho_maximo + 1)
+
+    # Verificação do tamanho
+    if len(conteudo) > tamanho_maximo:
+        raise HTTPException(
+            status_code=413,
+            detail="A imagem excede o tamanho máximo de 10 MB."
+        )
+
+    # Verificação do conteúdo
+    if not conteudo:
+        raise HTTPException(
+            status_code=400,
+            detail="A imagem enviada está vazia."
+        )
+
+    # Conversão da imagem para NumPy
+    buffer = np.frombuffer(conteudo, dtype=np.uint8)
+
+    try:
+        img_desenho = cv2.imdecode(buffer, cv2.IMREAD_COLOR)
+
+    except cv2.error as erro:
+        raise HTTPException(
+            status_code=400,
+            detail="Imagem inválida."
+        ) from erro
+
+    if img_desenho is None:
+        raise HTTPException(
+            status_code=400,
+            detail="Não foi possível carregar a imagem desenhada."
+        )
+
+    # Áreas informadas pelo usuário
+    area_cima = dados.area_cima
+    area_baixo = dados.area_baixo
+
+    try:
+        # Cálculo da taxa
+        taxa = calculo_da_taxa(area_cima, area_baixo)
+
+    except ValueError as erro:
+        raise HTTPException(
+            status_code=400,
+            detail=str(erro)
+        )
+
+    # Imagem que será armazenada
+    imagens = {
+        "01_desenho_manual.png": img_desenho
+    }
+
+    # Criação do registro da análise
+    if atualizar:
+
+        nova_diluicao = analise
+
+        nova_diluicao.area_cima = area_cima
+        nova_diluicao.area_baixo = area_baixo
+        nova_diluicao.taxa = taxa
+        nova_diluicao.data_analise = datetime.now(timezone.utc)
+
+    else:
+
+        nova_diluicao = Dilution(
+            image_id=dados.image_id,
+            metodo="manual",
+            area_cima=area_cima,
+            area_baixo=area_baixo,
+            taxa=taxa
+        )
+
+    # Caminho da imagem processada
+    pasta = (
+        PASTA_PROCESSADAS
+        / str(user_id)
+        / str(dados.image_id)
+        / "manual"
+    )
+
+    pasta_temporaria = pasta.with_name(
+        f"{pasta.name}_{uuid4().hex}.tmp"
+    )
+
+    backup_criado = False
+    salvamento_iniciado = False
+
+    try:
+
+        # Preservação das imagens anteriores
+        if pasta.exists():
+            pasta.rename(pasta_temporaria)
+            backup_criado = True
+
+        # Armazenamento das novas imagens
+        salvamento_iniciado = True
+
+        salvar_imagens_processadas(
+            user_id,
+            dados.image_id,
+            nova_diluicao.metodo,
+            imagens
+        )
+
+        # Criação ou atualização no banco
+        session.add(nova_diluicao)
+        session.commit()
+
+    except Exception as erro:
+
+        session.rollback()
+
+        # Remoção das novas imagens
+        if salvamento_iniciado and pasta.exists():
+            shutil.rmtree(pasta)
+
+        # Recuperação das imagens anteriores
+        if backup_criado:
+            pasta_temporaria.rename(pasta)
+
+        if isinstance(erro, HTTPException):
+            raise
+
+        raise HTTPException(
+            status_code=500,
+            detail="Erro ao salvar a análise."
+        ) from erro
+
+    # Exclusão das imagens antigas após o sucesso
+    if backup_criado:
+        shutil.rmtree(pasta_temporaria, ignore_errors=True)
+
+    session.refresh(nova_diluicao)
+
+    return DilutionResponse.model_validate(nova_diluicao)
+
+
+
+def calculo_semiautomatico(
+    session: Session,
+    dados: SemiAutomaticRequest,
+    user_id: int,
+    atualizar: bool = False
+) -> DilutionResponse:
+
+    # Verificação da imagem
+    consulta = select(Image).where(
+        Image.id == dados.image_id,
+        Image.user_id == user_id
+    )
+
+    imagem = session.exec(consulta).first()
+
+    if imagem is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Imagem não encontrada."
+        )
+
+    # Verificação de análise existente
+    consulta = select(Dilution).where(
+        Dilution.image_id == dados.image_id,
+        Dilution.metodo == "semiautomatico"
+    )
+
+    analise = session.exec(consulta).first()
+
+    if analise is not None and not atualizar:
+        raise HTTPException(
+            status_code=409,
+            detail="Esta imagem já possui uma análise por este método."
+        )
+
+    if analise is None and atualizar:
+        raise HTTPException(
+            status_code=404,
+            detail="Análise não encontrada."
+        )
+
+    # Carregamento da imagem
     caminho = PASTA_IMAGENS / str(user_id) / imagem.nome_arquivo
 
     img = cv2.imread(str(caminho), cv2.IMREAD_GRAYSCALE)
@@ -92,6 +275,7 @@ def calculo_semiautomatico(
             detail="Não foi possível carregar a imagem."
         )
 
+    # Coordenadas escolhidas pelo usuário
     x = dados.x
     y = dados.y
 
@@ -102,22 +286,45 @@ def calculo_semiautomatico(
         # Remoção de ruído
         img_sem_ruido, img_crop, linha_ruido = remover_ruido(img_resize)
 
+        # Validação das coordenadas da semente
+        altura, largura = img_crop.shape[:2]
+
+        if not (0 <= x < largura and 0 <= y < altura):
+            raise ValueError("Semente fora dos limites da imagem.")
+
         # Transformação Log
         img_log = log(linha_ruido, img_sem_ruido)
+
+        # Visualização da semente escolhida pelo usuário
+        img_semente = cv2.cvtColor(
+            img_crop.copy(),
+            cv2.COLOR_GRAY2BGR
+        )
+
+        cv2.circle(
+            img_semente,
+            (x, y),
+            5,
+            COR_REFORCO,
+            -1
+        )
 
         # Segmentação
         mask = segmentar_solda(x, y, img_log)
 
         # Visualização da segmentação
         img_segmentacao = cv2.cvtColor(img_crop, cv2.COLOR_GRAY2BGR)
-        img_segmentacao[mask == 255] = (0, 0, 255)
+        img_segmentacao[mask == 255] = COR_REFORCO
 
         # Identificação da reta
         ponto_esq, ponto_dir, img_linha = encontrar_linha(img_crop, mask)
 
         # Cálculo das áreas
-        area_cima, area_baixo, resultado_taxa, overlay = calculo_das_areas(
-            img_crop, mask, ponto_esq, ponto_dir
+        area_cima, area_baixo, _, overlay = calculo_das_areas(
+            img_crop,
+            mask,
+            ponto_esq,
+            ponto_dir
         )
 
         # Cálculo da taxa
@@ -126,28 +333,107 @@ def calculo_semiautomatico(
     except ValueError as erro:
         raise HTTPException(status_code=400, detail=str(erro))
 
-    nova_diluicao = Dilution(
-        image_id=dados.image_id,
-        metodo="semiautomatico",
-        area_cima=area_cima,
-        area_baixo=area_baixo,
-        taxa=taxa
+    # Imagens que serão armazenadas
+    imagens = {
+        "02_semente.png": img_semente,
+        "03_segmentacao.png": img_segmentacao,
+        "04_linha.png": img_linha,
+        "05_areas.png": overlay
+    }
+
+    # Criação do registro da análise
+    if atualizar:
+
+        nova_diluicao = analise
+
+        nova_diluicao.area_cima = area_cima
+        nova_diluicao.area_baixo = area_baixo
+        nova_diluicao.taxa = taxa
+        nova_diluicao.data_analise = datetime.now(timezone.utc)
+
+    else:
+
+        nova_diluicao = Dilution(
+            image_id=dados.image_id,
+            metodo="semiautomatico",
+            area_cima=area_cima,
+            area_baixo=area_baixo,
+            taxa=taxa
+        )
+
+    # Caminho das imagens processadas
+    pasta = (
+        PASTA_PROCESSADAS
+        / str(user_id)
+        / str(dados.image_id)
+        / "semiautomatico"
     )
 
-    session.add(nova_diluicao)
-    session.commit()
+    pasta_temporaria = pasta.with_name(
+        f"{pasta.name}_{uuid4().hex}.tmp"
+    )
+
+    backup_criado = False
+    salvamento_iniciado = False
+
+    try:
+
+        # Preservação das imagens anteriores
+        if pasta.exists():
+            pasta.rename(pasta_temporaria)
+            backup_criado = True
+
+        # Armazenamento das novas imagens
+        salvamento_iniciado = True
+
+        salvar_imagens_processadas(
+            user_id,
+            dados.image_id,
+            nova_diluicao.metodo,
+            imagens
+        )
+
+        # Criação ou atualização no banco
+        session.add(nova_diluicao)
+        session.commit()
+
+    except Exception as erro:
+
+        session.rollback()
+
+        # Remoção das novas imagens
+        if salvamento_iniciado and pasta.exists():
+            shutil.rmtree(pasta)
+
+        # Recuperação das imagens anteriores
+        if backup_criado:
+            pasta_temporaria.rename(pasta)
+
+        if isinstance(erro, HTTPException):
+            raise
+
+        raise HTTPException(
+            status_code=500,
+            detail="Erro ao salvar a análise."
+        ) from erro
+
+    # Exclusão das imagens antigas após o sucesso
+    if backup_criado:
+        shutil.rmtree(pasta_temporaria, ignore_errors=True)
+
     session.refresh(nova_diluicao)
 
     return DilutionResponse.model_validate(nova_diluicao)
 
 
-
 def calculo_automatico(
     session: Session,
     dados: AutomaticRequest,
-    user_id: int
+    user_id: int,
+    atualizar: bool = False
 ) -> DilutionResponse:
 
+    # Verificação da imagem
     consulta = select(Image).where(
         Image.id == dados.image_id,
         Image.user_id == user_id
@@ -161,6 +447,27 @@ def calculo_automatico(
             detail="Imagem não encontrada."
         )
 
+    # Verificação de análise existente
+    consulta = select(Dilution).where(
+        Dilution.image_id == dados.image_id,
+        Dilution.metodo == "automatico"
+    )
+
+    analise = session.exec(consulta).first()
+
+    if analise is not None and not atualizar:
+        raise HTTPException(
+            status_code=409,
+            detail="Esta imagem já possui uma análise por este método."
+        )
+
+    if analise is None and atualizar:
+        raise HTTPException(
+            status_code=404,
+            detail="Análise não encontrada."
+        )
+
+    # Carregamento da imagem
     caminho = PASTA_IMAGENS / str(user_id) / imagem.nome_arquivo
 
     img = cv2.imread(str(caminho), cv2.IMREAD_GRAYSCALE)
@@ -185,21 +492,24 @@ def calculo_automatico(
         img_fol = fol(img_crop)
 
         # Identificação automática da semente
-        x, y, img_semente = semente(img_fol)
+        x, y, img_semente = semente(img_fol, img_crop)
 
         # Segmentação
         mask = segmentar_solda(x, y, img_log)
 
         # Visualização da segmentação
         img_segmentacao = cv2.cvtColor(img_crop, cv2.COLOR_GRAY2BGR)
-        img_segmentacao[mask == 255] = (0, 0, 255)
+        img_segmentacao[mask == 255] = COR_REFORCO
 
         # Identificação da reta
         ponto_esq, ponto_dir, img_linha = encontrar_linha(img_crop, mask)
 
         # Cálculo das áreas
-        area_cima, area_baixo, resultado_taxa, overlay = calculo_das_areas(
-            img_crop, mask, ponto_esq, ponto_dir
+        area_cima, area_baixo, _, overlay = calculo_das_areas(
+            img_crop,
+            mask,
+            ponto_esq,
+            ponto_dir
         )
 
         # Cálculo da taxa
@@ -208,36 +518,312 @@ def calculo_automatico(
     except ValueError as erro:
         raise HTTPException(status_code=400, detail=str(erro))
 
-    nova_diluicao = Dilution(
-        image_id=dados.image_id,
-        metodo="automatico",
-        area_cima=area_cima,
-        area_baixo=area_baixo,
-        taxa=taxa
+    # Imagens que serão armazenadas
+    imagens = {
+        "01_crop.png": img_crop,
+        "02_semente.png": img_semente,
+        "03_segmentacao.png": img_segmentacao,
+        "04_linha.png": img_linha,
+        "05_areas.png": overlay
+    }
+
+    # Criação do registro da análise
+    if atualizar:
+
+        nova_diluicao = analise
+
+        nova_diluicao.area_cima = area_cima
+        nova_diluicao.area_baixo = area_baixo
+        nova_diluicao.taxa = taxa
+        nova_diluicao.data_analise = datetime.now(timezone.utc)
+
+    else:
+
+        nova_diluicao = Dilution(
+            image_id=dados.image_id,
+            metodo="automatico",
+            area_cima=area_cima,
+            area_baixo=area_baixo,
+            taxa=taxa
+        )
+
+    # Caminho das imagens processadas
+    pasta = (
+        PASTA_PROCESSADAS
+        / str(user_id)
+        / str(dados.image_id)
+        / "automatico"
     )
 
-    session.add(nova_diluicao)
-    session.commit()
+    pasta_temporaria = pasta.with_name(
+        f"{pasta.name}_{uuid4().hex}.tmp"
+    )
+
+    backup_criado = False
+    salvamento_iniciado = False
+
+    try:
+
+        # Preservação das imagens anteriores
+        if pasta.exists():
+            pasta.rename(pasta_temporaria)
+            backup_criado = True
+
+        # Armazenamento das novas imagens
+        salvamento_iniciado = True
+
+        salvar_imagens_processadas(
+            user_id,
+            dados.image_id,
+            nova_diluicao.metodo,
+            imagens
+        )
+
+        # Criação ou atualização no banco
+        session.add(nova_diluicao)
+        session.commit()
+
+    except Exception as erro:
+
+        session.rollback()
+
+        # Remoção das novas imagens
+        if salvamento_iniciado and pasta.exists():
+            shutil.rmtree(pasta)
+
+        # Recuperação das imagens anteriores
+        if backup_criado:
+            pasta_temporaria.rename(pasta)
+
+        if isinstance(erro, HTTPException):
+            raise
+
+        raise HTTPException(
+            status_code=500,
+            detail="Erro ao salvar a análise."
+        ) from erro
+
+    # Exclusão das imagens antigas após o sucesso
+    if backup_criado:
+        shutil.rmtree(pasta_temporaria, ignore_errors=True)
+
     session.refresh(nova_diluicao)
 
     return DilutionResponse.model_validate(nova_diluicao)
 
 
 
-def salvar_imagens_processadas():
-    return
+def salvar_imagens_processadas(
+        user_id: int,
+        image_id: int,
+        metodo: str,
+        imagens: dict[str, np.ndarray]
+    ) -> None:
+
+    # Verificação do método
+    if metodo not in METODOS_PERMITIDOS:
+        raise HTTPException(
+            status_code=400,
+            detail="Método inválido."
+        )
+
+    # Verificação das imagens recebidas
+    if set(imagens.keys()) != set(IMAGENS_POR_METODO[metodo]):
+        raise HTTPException(
+            status_code=400,
+            detail="Imagens incompatíveis com o método."
+        )
+
+    # Criação da pasta
+    pasta = (
+        PASTA_PROCESSADAS
+        / str(user_id)
+        / str(image_id)
+        / metodo
+    )
+
+    pasta.mkdir(parents=True, exist_ok=True)
+
+    # Armazenamento das imagens
+    for nome, imagem in imagens.items():
+
+        caminho = pasta / nome
+
+        if not cv2.imwrite(str(caminho), imagem):
+            raise HTTPException(
+                status_code=500,
+                detail=f"Erro ao salvar a imagem {nome}."
+            )
 
 
 
-def listar_analises():
-    return
+def listar_analises(
+        session: Session,
+        image_id: int,
+        user_id: int
+    ) -> list[DilutionResponse]:
+
+    # Verificação da imagem
+    consulta = select(Image).where(
+        Image.id == image_id,
+        Image.user_id == user_id
+    )
+
+    imagem = session.exec(consulta).first()
+
+    if imagem is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Imagem não encontrada."
+        )
+
+    # Consulta das análises
+    consulta = select(Dilution).where(
+        Dilution.image_id == image_id
+    ).order_by(Dilution.data_analise.desc())
+
+    analises = session.exec(consulta).all()
+
+    return [
+        DilutionResponse.model_validate(analise)
+        for analise in analises
+    ]
 
 
 
-def carregar_imagem_processada():
-    return
+def carregar_imagem_processada(
+        session: Session,
+        image_id: int,
+        metodo: str,
+        nome_arquivo: str,
+        user_id: int
+    ) -> FileResponse:
+
+    # Verificação do método
+    if metodo not in METODOS_PERMITIDOS:
+        raise HTTPException(
+            status_code=400,
+            detail="Método inválido."
+        )
+
+    # Verificação do nome do arquivo
+    if nome_arquivo not in IMAGENS_POR_METODO[metodo]:
+        raise HTTPException(
+            status_code=400,
+            detail="Nome de arquivo inválido."
+        )
+
+    # Verificação da imagem
+    consulta = select(Image).where(
+        Image.id == image_id,
+        Image.user_id == user_id
+    )
+
+    imagem = session.exec(consulta).first()
+
+    if imagem is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Imagem não encontrada."
+        )
+
+    # Verificação da análise
+    consulta = select(Dilution).where(
+        Dilution.image_id == image_id,
+        Dilution.metodo == metodo
+    )
+
+    analise = session.exec(consulta).first()
+
+    if analise is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Análise não encontrada."
+        )
+
+    # Caminho da imagem processada
+    caminho = (
+        PASTA_PROCESSADAS
+        / str(user_id)
+        / str(image_id)
+        / metodo
+        / nome_arquivo
+    )
+
+    if not caminho.is_file():
+        raise HTTPException(
+            status_code=404,
+            detail="Imagem processada não encontrada."
+        )
+
+    return FileResponse(
+        path=caminho,
+        media_type="image/png"
+    )
 
 
 
-def deletar_analise():
-    return
+def deletar_analise(
+        session: Session,
+        analise_id: int,
+        user_id: int
+    ) -> dict:
+
+    # Consulta da análise e verificação do proprietário
+    consulta = (
+        select(Dilution)
+        .join(Image, Dilution.image_id == Image.id)
+        .where(
+            Dilution.id == analise_id,
+            Image.user_id == user_id
+        )
+    )
+
+    analise = session.exec(consulta).first()
+
+    if analise is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Análise não encontrada."
+        )
+
+    # Caminho da pasta
+    pasta = (
+        PASTA_PROCESSADAS
+        / str(user_id)
+        / str(analise.image_id)
+        / analise.metodo
+    )
+
+    pasta_temporaria = pasta.with_name(
+        f"{pasta.name}_{uuid4().hex}.tmp"
+    )
+
+    # Exclusão da análise
+    try:
+
+        if pasta.exists():
+            pasta.rename(pasta_temporaria)
+
+        session.delete(analise)
+        session.commit()
+
+    except Exception:
+
+        session.rollback()
+
+        if pasta_temporaria.exists():
+            pasta_temporaria.rename(pasta)
+
+        raise HTTPException(
+            status_code=500,
+            detail="Erro ao deletar a análise."
+        )
+
+    # Exclusão definitiva das imagens
+    if pasta_temporaria.exists():
+        shutil.rmtree(pasta_temporaria)
+
+    return {
+        "mensagem": "Análise deletada com sucesso."
+    }

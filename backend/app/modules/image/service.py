@@ -163,3 +163,68 @@ def carregar_imagem(
         raise HTTPException(status_code=404, detail="Arquivo não encontrado.")
 
     return FileResponse(caminho)
+
+
+def renomear_imagem(
+    session: Session,
+    image_id: int,
+    nome_exibicao: str,
+    user_id: int
+) -> ImageResponse:
+
+    # Verificação da imagem
+    consulta = select(Image).where(
+        Image.id == image_id,
+        Image.user_id == user_id
+    )
+
+    imagem = session.exec(consulta).first()
+
+    if imagem is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Imagem não encontrada."
+        )
+
+    # Remoção de espaços desnecessários
+    nome_exibicao = nome_exibicao.strip()
+
+    if not nome_exibicao:
+        raise HTTPException(
+            status_code=400,
+            detail="O nome da imagem não pode ser vazio."
+        )
+
+    # Verificação de nome duplicado
+    consulta = select(Image).where(
+        Image.user_id == user_id,
+        Image.nome_exibicao == nome_exibicao,
+        Image.id != image_id
+    )
+
+    imagem_existente = session.exec(consulta).first()
+
+    if imagem_existente is not None:
+        raise HTTPException(
+            status_code=409,
+            detail="Já existe uma imagem com esse nome."
+        )
+
+    # Atualização do nome
+    imagem.nome_exibicao = nome_exibicao
+
+    try:
+        session.add(imagem)
+        session.commit()
+
+    except Exception as erro:
+        session.rollback()
+
+        raise HTTPException(
+            status_code=500,
+            detail="Erro ao renomear a imagem."
+        ) from erro
+
+    session.refresh(imagem)
+
+    return ImageResponse.model_validate(imagem)

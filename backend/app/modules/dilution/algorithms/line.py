@@ -1,6 +1,12 @@
 import numpy as np
 import cv2
 
+from app.modules.dilution.constants import (
+    COR_METAL_BASE_FUNDIDO,
+    COR_METAL_BASE,
+    COR_REFORCO
+)
+
 
 def encontrar_linha(imagem: np.ndarray, mask: np.ndarray) -> tuple[tuple[int, int], tuple[int, int], np.ndarray]:
 
@@ -232,13 +238,32 @@ def encontrar_linha(imagem: np.ndarray, mask: np.ndarray) -> tuple[tuple[int, in
     if ponto_esq[0] == ponto_dir[0]:
         raise ValueError("Não foi possível definir uma reta válida.")
 
-    # Visualização dos pontos e da linha
+    # Visualização da linha
     img_pontos = cv2.cvtColor(imagem.copy(), cv2.COLOR_GRAY2BGR)
 
-    cv2.circle(img_pontos, ponto_esq, 5, (0, 255, 0), -1)
+    altura, largura = imagem.shape[:2]
 
-    cv2.circle(img_pontos, ponto_dir, 5, (0, 0, 255), -1)
+    x1, y1 = ponto_esq
+    x2, y2 = ponto_dir
 
-    cv2.line(img_pontos, ponto_esq, ponto_dir, (255, 255, 0), 2)
+    # Coeficiente angular da reta
+    m = (y2 - y1) / (x2 - x1)
+
+    # Extremidade esquerda da imagem
+    x_inicio = 0
+    y_inicio = int(m * (x_inicio - x1) + y1)
+
+    # Extremidade direita da imagem
+    x_final = largura - 1
+    y_final = int(m * (x_final - x1) + y1)
+
+    # Desenhar a reta em toda a largura da imagem
+    cv2.line(
+        img_pontos,
+        (x_inicio, y_inicio),
+        (x_final, y_final),
+        COR_REFORCO,
+        2
+    )
 
     return ponto_esq, ponto_dir, img_pontos

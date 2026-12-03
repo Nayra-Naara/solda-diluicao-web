@@ -4,7 +4,7 @@ from contextlib import asynccontextmanager
 from app.database import criar_banco
 from app.modules.user import routes as user_routes
 from app.modules.image import routes as image_routes
-from app.modules.dilution import routes as dilution_routes
+from app.modules.dilution.routes import router as dilution_router
 
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -35,3 +35,4 @@ app.add_middleware(
 
 app.include_router(user_routes.router)
 app.include_router(image_routes.router)
+app.include_router(dilution_router)
