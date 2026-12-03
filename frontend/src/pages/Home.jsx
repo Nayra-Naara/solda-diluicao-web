@@ -42,7 +42,7 @@ export default function Home({ onCalcular, onExplicacao }) {
           </div>
         </div>
 
-        <div className = "weld-card">
+        <div className="weld-card">
 
           <div className = "diagram-header">
             <span>SEÇÃO TRANSVERSAL</span>
