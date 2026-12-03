@@ -1,5 +1,6 @@
 import "../styles/formularios.css";
 import "./Cadastro.css";
+import {cadastrarUsuario} from "../services/auth.js";
 
 import { useState } from "react";
 
@@ -21,7 +22,7 @@ export default function Cadastro({ onVoltar }) {
     }));
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
 
     if (Object.values(dados).some((valor) => !valor.trim())) {
@@ -34,7 +35,16 @@ export default function Cadastro({ onVoltar }) {
       return;
     }
 
-    alert("Formulário preenchido! O cadastro ainda precisa ser conectado ao sistema.");
+    try {
+        const resposta = await cadastrarUsuario(dados);
+
+        alert(resposta.message);
+
+        onVoltar();
+
+    } catch (erro) {
+        alert(erro.message);
+    }
   }
 
   return (

@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 
 import Header from "./components/Header";
@@ -10,44 +11,55 @@ import ModosCalculo from "./pages/ModosCalculo";
 
 import "./index.css";
 
+import { loginUsuario } from "./services/auth";
+
 function App() {
   const [tela, setTela] = useState("home");
 
-  // estado temporário de autenticação
-  const [usuarioLogado, setUsuarioLogado] = useState(
-    () => sessionStorage.getItem("solda-auth") === "true"
+  // Estado de autenticação
+  const [autenticado, setAutenticado] = useState(
+    () => !!sessionStorage.getItem("token")
   );
 
-  // abre os modos somente para usuários autenticados
+  // Abre os modos somente para usuários autenticados
   function acessarModos() {
-    if (usuarioLogado) {
+    if (autenticado) {
       setTela("modos");
     } else {
       setTela("login");
     }
   }
 
-  // executado após o formulário de login
-  function entrar(usuario, senha) {
-    // autenticação demonstrativa.
-    // será substituída pela validação no back-end.
-    if (usuario && senha) {
-      setUsuarioLogado(true);
-      sessionStorage.setItem("solda-auth", "true");
+  // Autenticação pelo backend
+  async function handleLogin(usuario, senha) {
+    try {
+      const resposta = await loginUsuario(usuario, senha);
+
+      sessionStorage.setItem("token", resposta.token);
+
+      setAutenticado(true);
+
+      alert(resposta.message);
+
       setTela("modos");
+
+    } catch (erro) {
+      alert(erro.message);
     }
   }
 
-  // sai da sessão
+  // Sai da sessão
   function sair() {
-    setUsuarioLogado(false);
-    sessionStorage.removeItem("solda-auth");
+    sessionStorage.removeItem("token");
+
+    setAutenticado(false);
+
     setTela("home");
   }
 
-  // seleciona uma modalidade (mas não tá abrindo ainda)
+  // Seleciona uma modalidade
   function selecionarModalidade(modalidade) {
-    if (!usuarioLogado) {
+    if (!autenticado) {
       setTela("login");
       return;
     }
@@ -62,13 +74,13 @@ function App() {
 
       <Header
         telaAtual = {tela}
-        usuarioLogado = {usuarioLogado}
+        autenticado = {autenticado}
         onInicio = {() => setTela("home")}
         onModos = {acessarModos}
         onExplicacao = {() => setTela("explicacao")}
-        onGaleria = {() => setTela("galeria")}
+        onGaleria = {() => setTela(autenticado ? "galeria" : "login")}
         onLogin = {() => setTela("login")}
-        onLogout = {sair}
+        onSair = {sair}
       />
 
       {tela === "home" && (
@@ -80,7 +92,7 @@ function App() {
       {tela === "login" && (
         <Login
           onCadastro = {() => setTela("cadastro")}
-          onLogin = {entrar}
+          onLogin = {handleLogin}
         />
       )}
 
@@ -96,13 +108,13 @@ function App() {
         />
       )}
 
-      {tela === "modos" && usuarioLogado && (
+      {tela === "modos" && autenticado && (
         <ModosCalculo
           onSelecionar = {selecionarModalidade}
         />
       )}
 
-      {tela === "galeria" && (
+      {tela === "galeria" && autenticado && (
         <main className = "main-content">
           <h2>Galeria</h2>
           <p>Em breve, você poderá visualizar as macrografias.</p>

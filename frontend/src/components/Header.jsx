@@ -1,14 +1,15 @@
+
 import "./Header.css";
 
 export default function Header({
   telaAtual,
-  usuarioLogado,
+  autenticado,
   onInicio,
   onModos,
   onExplicacao,
   onGaleria,
   onLogin,
-  onLogout,
+  onSair
 }) {
   return (
     <header className = "header">
@@ -31,7 +32,7 @@ export default function Header({
 
       </div>
 
-      {/*navegação principal*/}
+      {/* Navegação principal */}
       <nav className = "header-nav">
 
         <button
@@ -62,13 +63,12 @@ export default function Header({
           Galeria
         </button>
 
-        {/*botão de acesso ou saída*/}
+        {/* Botão de acesso ou saída */}
         <button
-          className = "nav-login"
-          onClick = {usuarioLogado ? onLogout : onLogin}
+          className = {`nav-login ${telaAtual === "login" ? "nav-active" : ""}`}
+          onClick = {autenticado ? onSair : onLogin}
         >
-          {usuarioLogado ? "Log out" : "Log in"}
-
+          {autenticado ? "Sair" : "Log in"}
           <span className = "nav-arrow">➜</span>
         </button>
 
