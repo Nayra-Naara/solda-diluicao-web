@@ -1,0 +1,168 @@
+.diferenca-metodos {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  min-width: 0;
+  padding: 18px;
+  box-sizing: border-box;
+
+  background-color: var(--resultados-painel);
+  color: var(--resultados-texto);
+
+  border: 1px solid var(--resultados-borda);
+  border-radius: 14px;
+}
+
+/* Cabeçalho */
+
+.diferenca-metodos-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.diferenca-metodos-cabecalho h2 {
+  margin: 0;
+
+  color: var(--resultados-texto);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.diferenca-metodos-descricao {
+  margin: 0;
+
+  color: var(--resultados-secundario);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Comparações */
+
+.diferenca-metodos-lista {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  flex: 1;
+  gap: 16px;
+}
+
+.diferenca-metodos-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.diferenca-metodos-informacoes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.diferenca-metodos-nome {
+  color: var(--resultados-texto);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* Valores */
+
+.diferenca-metodos-resultado {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+
+  flex-shrink: 0;
+  white-space: nowrap;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.diferenca-metodos-resultado strong {
+  color: var(--resultados-destaque);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.diferenca-metodos-resultado span {
+  color: var(--resultados-secundario);
+  font-size: 11px;
+}
+
+/* Barras de comparação */
+
+.diferenca-metodos-trilho {
+  width: 100%;
+  height: 8px;
+
+  background-color: var(--resultados-superficie);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.diferenca-metodos-barra {
+  height: 100%;
+
+  background-color: #a34d54;
+  border-radius: 4px;
+}
+
+/* Métodos com resultados mais próximos */
+
+.diferenca-metodos-resumo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  padding-top: 14px;
+
+  border-top: 1px solid var(--resultados-borda);
+}
+
+.diferenca-metodos-resumo-titulo {
+  color: var(--resultados-secundario);
+  font-size: 12px;
+}
+
+.diferenca-metodos-resumo-conteudo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  font-size: 14px;
+}
+
+.diferenca-metodos-resumo-conteudo strong {
+  color: var(--resultados-texto);
+  font-weight: 600;
+}
+
+.diferenca-metodos-resumo-conteudo > span {
+  color: var(--resultados-destaque);
+  font-weight: 600;
+}
+
+/* Responsividade */
+
+@media (max-width: 600px) {
+  .diferenca-metodos {
+    padding: 14px;
+  }
+
+  .diferenca-metodos-nome {
+    font-size: 12px;
+  }
+
+  .diferenca-metodos-resultado strong {
+    font-size: 14px;
+  }
+
+  .diferenca-metodos-resumo-conteudo {
+    font-size: 13px;
+  }
+}

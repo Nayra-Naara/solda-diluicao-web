@@ -1,0 +1,76 @@
+.grafico-comparacao {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  min-width: 0;
+  padding: 18px;
+  box-sizing: border-box;
+
+  background-color: var(--resultados-painel);
+  color: var(--resultados-texto);
+
+  border: 1px solid var(--resultados-borda);
+  border-radius: 14px;
+}
+
+/* Título */
+
+.grafico-comparacao > h2 {
+  margin: 0;
+
+  color: var(--resultados-texto);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* Área do gráfico */
+
+.grafico-comparacao-area {
+  width: 100%;
+  height: 220px;
+  min-width: 0;
+}
+
+/* Linha de referência da média */
+
+.grafico-comparacao-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding-top: 4px;
+
+  color: var(--resultados-secundario);
+  font-size: 12px;
+}
+
+.grafico-comparacao-media-linha {
+  display: inline-block;
+
+  width: 24px;
+
+  border-top: 2px dashed var(--resultados-texto);
+}
+
+.grafico-comparacao-media strong {
+  color: var(--resultados-destaque);
+  font-weight: 600;
+}
+
+/* Responsividade */
+
+@media (max-width: 600px) {
+  .grafico-comparacao {
+    padding: 14px;
+  }
+
+  .grafico-comparacao-area {
+    height: 200px;
+  }
+
+  .grafico-comparacao-media {
+    font-size: 11px;
+  }
+}

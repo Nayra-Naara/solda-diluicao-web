@@ -1,0 +1,189 @@
+.indicador-metrica {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+
+  min-width: 0;
+  padding: 16px 18px;
+  box-sizing: border-box;
+
+  background-color: var(--resultados-painel);
+  color: var(--resultados-texto);
+
+  border: 1px solid var(--resultados-borda);
+  border-left: 3px solid var(--resultados-destaque);
+  border-radius: 10px;
+}
+
+/* Cabeçalho */
+
+.indicador-metrica-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.indicador-metrica-titulo {
+  margin: 0;
+
+  color: var(--resultados-secundario);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* Valor da métrica */
+
+.indicador-metrica-resultado {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.indicador-metrica-valor {
+  color: var(--resultados-destaque);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.1;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.indicador-metrica-unidade {
+  color: var(--resultados-secundario);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Botão de informações */
+
+.indicador-metrica-info {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.indicador-metrica-botao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 18px;
+  height: 18px;
+  padding: 0;
+
+  background: transparent;
+  color: var(--resultados-destaque);
+
+  border: 1px solid var(--resultados-destaque);
+  border-radius: 50%;
+
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+
+  cursor: pointer;
+}
+
+.indicador-metrica-botao:hover {
+  background-color: var(--resultados-destaque);
+  color: #ffffff;
+}
+
+.indicador-metrica-botao:focus-visible {
+  outline: 2px solid var(--resultados-destaque);
+  outline-offset: 2px;
+}
+
+/* Caixa explicativa */
+
+.indicador-metrica-tooltip {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+
+  width: 220px;
+  max-width: calc(100vw - 48px);
+  padding: 12px 14px;
+  box-sizing: border-box;
+
+  background-color: #ffffff;
+  color: #42302e;
+
+  border: 1px solid var(--resultados-borda);
+  border-radius: 8px;
+
+  box-shadow: 0 4px 12px rgba(66, 48, 46, 0.10);
+
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+
+  z-index: 20;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition: opacity 0.15s ease;
+}
+
+/* Seta triangular */
+
+.indicador-metrica-tooltip::before,
+.indicador-metrica-tooltip::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.indicador-metrica-tooltip::before {
+  top: -7px;
+  right: 1px;
+
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-bottom: 7px solid var(--resultados-borda);
+}
+
+.indicador-metrica-tooltip::after {
+  top: -6px;
+  right: 2px;
+
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-bottom: 6px solid #ffffff;
+}
+
+.indicador-metrica-tooltip.visivel {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Responsividade */
+
+@media (max-width: 1100px) {
+  .indicador-metrica {
+    padding: 12px;
+  }
+
+  .indicador-metrica-valor {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .indicador-metrica {
+    padding: 14px;
+  }
+
+  .indicador-metrica-valor {
+    font-size: 26px;
+  }
+
+  .indicador-metrica-tooltip {
+    width: 190px;
+  }
+}
