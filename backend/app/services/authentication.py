@@ -3,6 +3,10 @@ from fastapi import HTTPException, Depends
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from datetime import datetime, timedelta, timezone
 from dotenv import load_dotenv
+
+from app.database import SessionDep
+from app.modules.user.models import User
+
 import jwt
 import os
 
@@ -29,24 +33,42 @@ def gerar_token(usuario_id: int):
 
 
 def verificar_token(
-        credenciais: HTTPAuthorizationCredentials = Depends(security)
+    session: SessionDep,
+    credenciais: HTTPAuthorizationCredentials = Depends(security)
 ) -> int:
 
     try:
         resultado = jwt.decode(
             credenciais.credentials,
-            secret_key, 
+            secret_key,
             algorithms=["HS256"],
             options={"require": ["sub", "exp"]}
         )
 
-        return int(resultado["sub"])
-    
+        usuario_id = int(resultado["sub"])
 
     except jwt.ExpiredSignatureError:
-        raise HTTPException(status_code=401, detail="Token expirado")
+        raise HTTPException(
+            status_code=401,
+            detail="Token expirado."
+        )
 
-    except jwt.InvalidTokenError:
-        raise HTTPException(status_code=401, detail="Token inválido")
+    except (jwt.InvalidTokenError, ValueError, TypeError):
+        raise HTTPException(
+            status_code=401,
+            detail="Token inválido."
+        )
+
+    # Verificação da existência do usuário
+    usuario = session.get(User, usuario_id)
+
+    if usuario is None:
+        raise HTTPException(
+            status_code=401,
+            detail="Usuário não encontrado."
+        )
+
+    return usuario_id
+
 
 UserDep = Annotated[int, Depends(verificar_token)]

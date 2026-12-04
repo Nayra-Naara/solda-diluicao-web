@@ -27,7 +27,7 @@ from app.modules.dilution.constants import (
 from app.modules.image.models import Image
 from app.modules.image.constants import PASTA_IMAGENS
 
-from app.modules.dilution.algorithms.preprocessing import resize, remover_ruido
+from app.modules.dilution.algorithms.preprocessing import remover_ruido
 from app.modules.dilution.algorithms.enhancement import log, fol
 from app.modules.dilution.algorithms.seed import semente
 from app.modules.dilution.algorithms.segmentation import segmentar_solda
@@ -222,7 +222,6 @@ def calculo_manual(
     return DilutionResponse.model_validate(nova_diluicao)
 
 
-
 def calculo_semiautomatico(
     session: Session,
     dados: SemiAutomaticRequest,
@@ -264,7 +263,7 @@ def calculo_semiautomatico(
             detail="Análise não encontrada."
         )
 
-    # Carregamento da imagem
+    # Carregamento da imagem já redimensionada
     caminho = PASTA_IMAGENS / str(user_id) / imagem.nome_arquivo
 
     img = cv2.imread(str(caminho), cv2.IMREAD_GRAYSCALE)
@@ -280,17 +279,25 @@ def calculo_semiautomatico(
     y = dados.y
 
     try:
-        # Redimensionamento
-        img_resize = resize(img)
-
-        # Remoção de ruído
-        img_sem_ruido, img_crop, linha_ruido = remover_ruido(img_resize)
 
         # Validação das coordenadas da semente
+        altura, largura = img.shape[:2]
+
+        if not (0 <= x < largura and 0 <= y < altura):
+            raise ValueError(
+                "Semente fora dos limites da imagem."
+            )
+
+        # Remoção de ruído
+        img_sem_ruido, img_crop, linha_ruido = remover_ruido(img)
+
+        # Validação das coordenadas após o recorte
         altura, largura = img_crop.shape[:2]
 
         if not (0 <= x < largura and 0 <= y < altura):
-            raise ValueError("Semente fora dos limites da imagem.")
+            raise ValueError(
+                "Semente localizada na região de ruído da imagem."
+            )
 
         # Transformação Log
         img_log = log(linha_ruido, img_sem_ruido)
@@ -313,11 +320,18 @@ def calculo_semiautomatico(
         mask = segmentar_solda(x, y, img_log)
 
         # Visualização da segmentação
-        img_segmentacao = cv2.cvtColor(img_crop, cv2.COLOR_GRAY2BGR)
+        img_segmentacao = cv2.cvtColor(
+            img_crop,
+            cv2.COLOR_GRAY2BGR
+        )
+
         img_segmentacao[mask == 255] = COR_REFORCO
 
         # Identificação da reta
-        ponto_esq, ponto_dir, img_linha = encontrar_linha(img_crop, mask)
+        ponto_esq, ponto_dir, img_linha = encontrar_linha(
+            img_crop,
+            mask
+        )
 
         # Cálculo das áreas
         area_cima, area_baixo, _, overlay = calculo_das_areas(
@@ -331,7 +345,10 @@ def calculo_semiautomatico(
         taxa = calculo_da_taxa(area_cima, area_baixo)
 
     except ValueError as erro:
-        raise HTTPException(status_code=400, detail=str(erro))
+        raise HTTPException(
+            status_code=400,
+            detail=str(erro)
+        ) from erro
 
     # Imagens que serão armazenadas
     imagens = {
@@ -341,7 +358,7 @@ def calculo_semiautomatico(
         "05_areas.png": overlay
     }
 
-    # Criação do registro da análise
+    # Criação ou atualização do registro da análise
     if atualizar:
 
         nova_diluicao = analise
@@ -426,6 +443,7 @@ def calculo_semiautomatico(
     return DilutionResponse.model_validate(nova_diluicao)
 
 
+
 def calculo_automatico(
     session: Session,
     dados: AutomaticRequest,
@@ -467,7 +485,7 @@ def calculo_automatico(
             detail="Análise não encontrada."
         )
 
-    # Carregamento da imagem
+    # Carregamento da imagem já redimensionada
     caminho = PASTA_IMAGENS / str(user_id) / imagem.nome_arquivo
 
     img = cv2.imread(str(caminho), cv2.IMREAD_GRAYSCALE)
@@ -479,11 +497,9 @@ def calculo_automatico(
         )
 
     try:
-        # Redimensionamento
-        img_resize = resize(img)
 
         # Remoção de ruído
-        img_sem_ruido, img_crop, linha_ruido = remover_ruido(img_resize)
+        img_sem_ruido, img_crop, linha_ruido = remover_ruido(img)
 
         # Transformação Log
         img_log = log(linha_ruido, img_sem_ruido)
@@ -498,11 +514,18 @@ def calculo_automatico(
         mask = segmentar_solda(x, y, img_log)
 
         # Visualização da segmentação
-        img_segmentacao = cv2.cvtColor(img_crop, cv2.COLOR_GRAY2BGR)
+        img_segmentacao = cv2.cvtColor(
+            img_crop,
+            cv2.COLOR_GRAY2BGR
+        )
+
         img_segmentacao[mask == 255] = COR_REFORCO
 
         # Identificação da reta
-        ponto_esq, ponto_dir, img_linha = encontrar_linha(img_crop, mask)
+        ponto_esq, ponto_dir, img_linha = encontrar_linha(
+            img_crop,
+            mask
+        )
 
         # Cálculo das áreas
         area_cima, area_baixo, _, overlay = calculo_das_areas(
@@ -516,7 +539,10 @@ def calculo_automatico(
         taxa = calculo_da_taxa(area_cima, area_baixo)
 
     except ValueError as erro:
-        raise HTTPException(status_code=400, detail=str(erro))
+        raise HTTPException(
+            status_code=400,
+            detail=str(erro)
+        ) from erro
 
     # Imagens que serão armazenadas
     imagens = {
@@ -527,7 +553,7 @@ def calculo_automatico(
         "05_areas.png": overlay
     }
 
-    # Criação do registro da análise
+    # Criação ou atualização do registro da análise
     if atualizar:
 
         nova_diluicao = analise
