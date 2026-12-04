@@ -1,0 +1,268 @@
+.resultado-metodo {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  min-width: 0;
+  padding: 18px;
+  box-sizing: border-box;
+
+  background-color: var(--resultados-painel);
+  color: var(--resultados-texto);
+
+  border: 1px solid var(--resultados-borda);
+  border-radius: 14px;
+
+  container-type: inline-size;
+}
+
+/* Cabeçalho */
+
+.resultado-metodo-cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.resultado-metodo-cabecalho h3 {
+  margin: 0;
+
+  color: var(--resultados-texto);
+  font-size: 16px;
+  font-weight: 600;
+
+  text-transform: capitalize;
+}
+
+/* Status */
+
+.resultado-metodo-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.resultado-metodo-status::before {
+  content: "";
+
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.resultado-metodo-status.concluido {
+  color: var(--resultados-sucesso);
+}
+
+.resultado-metodo-status.concluido::before {
+  background-color: var(--resultados-sucesso);
+}
+
+.resultado-metodo-status.pendente {
+  color: var(--resultados-secundario);
+}
+
+.resultado-metodo-status.pendente::before {
+  background-color: #96847a;
+}
+
+/* Distribuição interna */
+
+.resultado-metodo-corpo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+
+  flex: 1;
+  min-width: 0;
+}
+
+/* Imagem */
+
+.resultado-metodo-imagem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  max-width: 640px;
+
+  margin: 0 auto;
+
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.resultado-metodo-imagem img {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  border-radius: 8px;
+}
+
+.resultado-metodo-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  aspect-ratio: 4 / 3;
+
+  background-color: var(--resultados-superficie);
+  color: var(--resultados-secundario);
+
+  font-size: 13px;
+  text-align: center;
+
+  border-radius: 8px;
+}
+
+/* Informações */
+
+.resultado-metodo-conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  min-width: 0;
+}
+
+/* Taxa de diluição */
+
+.resultado-metodo-informacoes {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.resultado-metodo-legenda {
+  color: var(--resultados-secundario);
+  font-size: 13px;
+}
+
+.resultado-metodo-valor {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+
+  color: var(--resultados-destaque);
+  font-variant-numeric: tabular-nums;
+}
+
+.resultado-metodo-valor strong {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.resultado-metodo-valor > span {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* Áreas calculadas */
+
+.resultado-metodo-areas {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  padding-top: 14px;
+
+  border-top: 1px solid var(--resultados-borda);
+}
+
+.resultado-metodo-area {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.resultado-metodo-area-nome {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+
+  color: var(--resultados-secundario);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.resultado-metodo-cor {
+  display: inline-block;
+
+  width: 9px;
+  height: 9px;
+  margin-top: 4px;
+
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.resultado-metodo-cor.ar {
+  background-color: var(--resultados-coral);
+}
+
+.resultado-metodo-cor.ab {
+  background-color: var(--resultados-bege);
+}
+
+.resultado-metodo-area-valor {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+
+  padding-left: 16px;
+
+  color: var(--resultados-texto);
+  font-size: 15px;
+  font-weight: 600;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.resultado-metodo-area-valor small {
+  color: var(--resultados-secundario);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+/* Responsividade do cartão */
+
+@container (max-width: 330px) {
+  .resultado-metodo-corpo {
+    grid-template-columns: 1fr;
+  }
+
+  .resultado-metodo-imagem {
+    max-width: 280px;
+  }
+
+  .resultado-metodo-area {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .resultado-metodo-area-valor {
+    padding-left: 0;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 1100px) {
+  .resultado-metodo {
+    padding: 14px;
+  }
+}

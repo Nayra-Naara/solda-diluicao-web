@@ -1,0 +1,98 @@
+.grafico-areas {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  min-width: 0;
+  padding: 18px;
+  box-sizing: border-box;
+
+  background-color: var(--resultados-painel);
+  color: var(--resultados-texto);
+
+  border: 1px solid var(--resultados-borda);
+  border-radius: 14px;
+}
+
+/* Título */
+
+.grafico-areas > h2 {
+  margin: 0;
+
+  color: var(--resultados-texto);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Área do gráfico */
+
+.grafico-areas-conteudo {
+  width: 100%;
+  height: 190px;
+  min-width: 0;
+}
+
+/* Unidade de medida */
+
+.grafico-areas-unidade {
+  color: var(--resultados-secundario);
+  font-size: 12px;
+  text-align: center;
+}
+
+/* Legenda */
+
+.grafico-areas-legenda {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px 16px;
+
+  margin-top: auto;
+}
+
+.grafico-areas-legenda-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  color: var(--resultados-secundario);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.grafico-areas-cor {
+  display: inline-block;
+
+  width: 10px;
+  height: 10px;
+
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.grafico-areas-cor.reforco {
+  background-color: var(--resultados-coral);
+}
+
+.grafico-areas-cor.fundida {
+  background-color: var(--resultados-bege);
+}
+
+/* Responsividade */
+
+@media (max-width: 600px) {
+  .grafico-areas {
+    padding: 14px;
+  }
+
+  .grafico-areas-conteudo {
+    height: 180px;
+  }
+
+  .grafico-areas-legenda {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
