@@ -5,14 +5,23 @@ from skimage.feature import local_binary_pattern
 
 def resize(imagem: np.ndarray) -> np.ndarray:
 
-    if imagem.ndim == 3:
-        imagem = cv2.cvtColor(imagem, cv2.COLOR_BGR2GRAY)
-
     largura_nova = 640
+
     altura, largura = imagem.shape[:2]
+
     razao = largura / altura
-    altura_nova = int(largura_nova / razao)
-    img = cv2.resize(imagem, (largura_nova, altura_nova))
+
+    altura_nova = max(1, int(largura_nova / razao))
+
+    img = cv2.resize(
+        imagem,
+        (largura_nova, altura_nova),
+        interpolation=(
+            cv2.INTER_AREA
+            if largura > largura_nova
+            else cv2.INTER_LINEAR
+        )
+    )
 
     return img
 
