@@ -3,10 +3,13 @@ from fastapi import HTTPException, UploadFile
 from fastapi.responses import FileResponse
 from uuid import uuid4
 from datetime import datetime, timezone
+from time import monotonic
+from threading import Lock
 
 import cv2
 import numpy as np
 import shutil
+import base64
 
 from app.modules.dilution.models import Dilution
 
@@ -14,6 +17,7 @@ from app.modules.dilution.schemas import (
     DilutionResponse,
     ManualRequest,
     SemiAutomaticRequest,
+    SemiAutomaticResponse,
     AutomaticRequest
 )
 
@@ -30,13 +34,29 @@ from app.modules.image.constants import PASTA_IMAGENS
 from app.modules.dilution.algorithms.preprocessing import remover_ruido
 from app.modules.dilution.algorithms.enhancement import log, fol
 from app.modules.dilution.algorithms.seed import semente
-from app.modules.dilution.algorithms.segmentation import segmentar_solda
+
+from app.modules.dilution.algorithms.segmentation import (
+    segmentar_solda,
+    segmentar_solda_semiautomatica
+)
+
 from app.modules.dilution.algorithms.line import encontrar_linha
 
 from app.modules.dilution.algorithms.calculation import (
     calculo_da_taxa,
     calculo_das_areas
 )
+
+
+PROCESSAMENTOS_TEMPORARIOS = {}
+
+TEMPO_EXPIRACAO = 30 * 60
+
+LOCK_PROCESSAMENTOS = Lock()
+
+COR_PONTO_POSITIVO = (0, 0, 255)
+COR_PONTO_NEGATIVO = (255, 0, 0)
+
 
 
 def calculo_manual(
@@ -222,12 +242,46 @@ def calculo_manual(
     return DilutionResponse.model_validate(nova_diluicao)
 
 
+
+def limpar_processamentos_temporarios() -> None:
+
+    agora = monotonic()
+
+    expirados = [
+        chave
+        for chave, processamento in PROCESSAMENTOS_TEMPORARIOS.items()
+        if agora - processamento["tempo_criacao"] >= TEMPO_EXPIRACAO
+    ]
+
+    for chave in expirados:
+        del PROCESSAMENTOS_TEMPORARIOS[chave]
+
+
+
+def imagem_para_base64(imagem: np.ndarray) -> str:
+
+    sucesso, buffer = cv2.imencode(".png", imagem)
+
+    if not sucesso:
+        raise HTTPException(
+            status_code=500,
+            detail="Erro ao codificar a imagem."
+        )
+
+    imagem_base64 = base64.b64encode(
+        buffer.tobytes()
+    ).decode("utf-8")
+
+    return f"data:image/png;base64,{imagem_base64}"
+
+
+
 def calculo_semiautomatico(
     session: Session,
     dados: SemiAutomaticRequest,
     user_id: int,
     atualizar: bool = False
-) -> DilutionResponse:
+) -> DilutionResponse | SemiAutomaticResponse:
 
     # Verificação da imagem
     consulta = select(Image).where(
@@ -263,184 +317,318 @@ def calculo_semiautomatico(
             detail="Análise não encontrada."
         )
 
-    # Carregamento da imagem já redimensionada
-    caminho = PASTA_IMAGENS / str(user_id) / imagem.nome_arquivo
+    # Identificação do processamento temporário
+    chave = (user_id, dados.image_id)
 
-    img = cv2.imread(str(caminho), cv2.IMREAD_GRAYSCALE)
+    # Limpeza dos processamentos expirados
+    with LOCK_PROCESSAMENTOS:
+        limpar_processamentos_temporarios()
 
-    if img is None:
-        raise HTTPException(
-            status_code=404,
-            detail="Não foi possível carregar a imagem."
+    # ==============================================
+    # PRIMEIRA ETAPA: PROCESSAMENTO SEM CONFIRMAÇÃO
+    # ==============================================
+
+    if not dados.confirmar:
+
+        # Carregamento da imagem já redimensionada
+        caminho = (
+            PASTA_IMAGENS
+            / str(user_id)
+            / imagem.nome_arquivo
         )
 
-    # Coordenadas escolhidas pelo usuário
-    x = dados.x
-    y = dados.y
+        img = cv2.imread(
+            str(caminho),
+            cv2.IMREAD_GRAYSCALE
+        )
 
-    try:
-
-        # Validação das coordenadas da semente
-        altura, largura = img.shape[:2]
-
-        if not (0 <= x < largura and 0 <= y < altura):
-            raise ValueError(
-                "Semente fora dos limites da imagem."
+        if img is None:
+            raise HTTPException(
+                status_code=404,
+                detail="Não foi possível carregar a imagem."
             )
 
-        # Remoção de ruído
-        img_sem_ruido, img_crop, linha_ruido = remover_ruido(img)
+        # Coordenadas escolhidas pelo usuário
+        pontos = [
+            [ponto.x, ponto.y]
+            for ponto in dados.pontos
+        ]
 
-        # Validação das coordenadas após o recorte
-        altura, largura = img_crop.shape[:2]
+        labels = [
+            ponto.label
+            for ponto in dados.pontos
+        ]
 
-        if not (0 <= x < largura and 0 <= y < altura):
-            raise ValueError(
-                "Semente localizada na região de ruído da imagem."
+        try:
+
+            # Validação das coordenadas
+            altura, largura = img.shape[:2]
+
+            for x, y in pontos:
+
+                if not (0 <= x < largura and 0 <= y < altura):
+                    raise ValueError(
+                        "Ponto fora dos limites da imagem."
+                    )
+
+            # Remoção de ruído
+            img_sem_ruido, img_crop, linha_ruido = (
+                remover_ruido(img)
             )
 
-        # Transformação Log
-        img_log = log(linha_ruido, img_sem_ruido)
+            # Validação das coordenadas após o recorte
+            altura, largura = img_crop.shape[:2]
 
-        # Visualização da semente escolhida pelo usuário
-        img_semente = cv2.cvtColor(
-            img_crop.copy(),
-            cv2.COLOR_GRAY2BGR
-        )
+            for x, y in pontos:
 
-        cv2.circle(
-            img_semente,
-            (x, y),
-            5,
-            COR_REFORCO,
-            -1
-        )
+                if not (0 <= x < largura and 0 <= y < altura):
+                    raise ValueError(
+                        "Ponto localizado na região de ruído da imagem."
+                    )
 
-        # Segmentação
-        mask = segmentar_solda(x, y, img_log)
+            # Transformação Log
+            img_log = log(
+                linha_ruido,
+                img_sem_ruido
+            )
 
-        # Visualização da segmentação
-        img_segmentacao = cv2.cvtColor(
-            img_crop,
-            cv2.COLOR_GRAY2BGR
-        )
+            # Visualização dos pontos escolhidos
+            img_semente = cv2.cvtColor(
+                img_crop.copy(),
+                cv2.COLOR_GRAY2BGR
+            )
 
-        img_segmentacao[mask == 255] = COR_REFORCO
+            for (x, y), label in zip(pontos, labels):
 
-        # Identificação da reta
-        ponto_esq, ponto_dir, img_linha = encontrar_linha(
-            img_crop,
-            mask
-        )
+                cor = (
+                    COR_PONTO_POSITIVO
+                    if label == 1
+                    else COR_PONTO_NEGATIVO
+                )
 
-        # Cálculo das áreas
-        area_cima, area_baixo, _, overlay = calculo_das_areas(
-            img_crop,
-            mask,
-            ponto_esq,
-            ponto_dir
-        )
+                cv2.circle(
+                    img_semente,
+                    (x, y),
+                    5,
+                    cor,
+                    -1
+                )
 
-        # Cálculo da taxa
-        taxa = calculo_da_taxa(area_cima, area_baixo)
+            # Segmentação semiautomática
+            mask = segmentar_solda_semiautomatica(
+                pontos,
+                labels,
+                img_log
+            )
 
-    except ValueError as erro:
-        raise HTTPException(
-            status_code=400,
-            detail=str(erro)
-        ) from erro
+            # Visualização da segmentação
+            img_segmentacao = cv2.cvtColor(
+                img_crop,
+                cv2.COLOR_GRAY2BGR
+            )
 
-    # Imagens que serão armazenadas
-    imagens = {
-        "02_semente.png": img_semente,
-        "03_segmentacao.png": img_segmentacao,
-        "04_linha.png": img_linha,
-        "05_areas.png": overlay
-    }
+            img_segmentacao[mask == 255] = COR_REFORCO
 
-    # Criação ou atualização do registro da análise
-    if atualizar:
+            # Identificação da reta
+            ponto_esq, ponto_dir, img_linha = encontrar_linha(
+                img_crop,
+                mask
+            )
 
-        nova_diluicao = analise
+            # Cálculo das áreas
+            area_cima, area_baixo, _, overlay = calculo_das_areas(
+                img_crop,
+                mask,
+                ponto_esq,
+                ponto_dir
+            )
 
-        nova_diluicao.area_cima = area_cima
-        nova_diluicao.area_baixo = area_baixo
-        nova_diluicao.taxa = taxa
-        nova_diluicao.data_analise = datetime.now(timezone.utc)
+            # Cálculo da taxa
+            taxa = calculo_da_taxa(
+                area_cima,
+                area_baixo
+            )
 
-    else:
+        except ValueError as erro:
 
-        nova_diluicao = Dilution(
+            raise HTTPException(
+                status_code=400,
+                detail=str(erro)
+            ) from erro
+
+        # Imagens produzidas pelo processamento
+        imagens = {
+            "02_semente.png": img_semente,
+            "03_segmentacao.png": img_segmentacao,
+            "04_linha.png": img_linha,
+            "05_areas.png": overlay
+        }
+
+        # Conversão das imagens para o frontend
+        imagens_base64 = {
+            nome: imagem_para_base64(img)
+            for nome, img in imagens.items()
+        }
+
+        # Identificador do processamento
+        processamento_id = uuid4()
+
+        # Armazenamento temporário
+        with LOCK_PROCESSAMENTOS:
+
+            PROCESSAMENTOS_TEMPORARIOS[chave] = {
+                "processamento_id": processamento_id,
+                "tempo_criacao": monotonic(),
+                "atualizar": atualizar,
+                "area_cima": area_cima,
+                "area_baixo": area_baixo,
+                "taxa": taxa,
+                "imagens": imagens
+            }
+
+        # Retorno sem salvar no banco
+        return SemiAutomaticResponse(
+            processamento_id=processamento_id,
             image_id=dados.image_id,
-            metodo="semiautomatico",
             area_cima=area_cima,
             area_baixo=area_baixo,
-            taxa=taxa
+            taxa=taxa,
+            imagens=imagens_base64
         )
 
-    # Caminho das imagens processadas
-    pasta = (
-        PASTA_PROCESSADAS
-        / str(user_id)
-        / str(dados.image_id)
-        / "semiautomatico"
-    )
+    # ==============================================
+    # SEGUNDA ETAPA: CONFIRMAÇÃO DO PROCESSAMENTO
+    # ==============================================
 
-    pasta_temporaria = pasta.with_name(
-        f"{pasta.name}_{uuid4().hex}.tmp"
-    )
+    with LOCK_PROCESSAMENTOS:
 
-    backup_criado = False
-    salvamento_iniciado = False
+        limpar_processamentos_temporarios()
 
-    try:
-
-        # Preservação das imagens anteriores
-        if pasta.exists():
-            pasta.rename(pasta_temporaria)
-            backup_criado = True
-
-        # Armazenamento das novas imagens
-        salvamento_iniciado = True
-
-        salvar_imagens_processadas(
-            user_id,
-            dados.image_id,
-            nova_diluicao.metodo,
-            imagens
+        # Recuperação dos resultados temporários
+        processamento = PROCESSAMENTOS_TEMPORARIOS.get(
+            chave
         )
 
-        # Criação ou atualização no banco
-        session.add(nova_diluicao)
-        session.commit()
+        if processamento is None:
+            raise HTTPException(
+                status_code=404,
+                detail="Processamento não encontrado ou expirado."
+            )
 
-    except Exception as erro:
+        if processamento["processamento_id"] != dados.processamento_id:
+            raise HTTPException(
+                status_code=409,
+                detail="Este processamento não está mais disponível."
+            )
 
-        session.rollback()
+        if processamento["atualizar"] != atualizar:
+            raise HTTPException(
+                status_code=409,
+                detail="Tipo de operação incompatível."
+            )
 
-        # Remoção das novas imagens
-        if salvamento_iniciado and pasta.exists():
-            shutil.rmtree(pasta)
+        # Recuperação dos resultados
+        area_cima = processamento["area_cima"]
+        area_baixo = processamento["area_baixo"]
+        taxa = processamento["taxa"]
+        imagens = processamento["imagens"]
 
-        # Recuperação das imagens anteriores
+        # Criação ou atualização da análise
+        if atualizar:
+
+            nova_diluicao = analise
+
+            nova_diluicao.area_cima = area_cima
+            nova_diluicao.area_baixo = area_baixo
+            nova_diluicao.taxa = taxa
+
+            nova_diluicao.data_analise = datetime.now(
+                timezone.utc
+            )
+
+        else:
+
+            nova_diluicao = Dilution(
+                image_id=dados.image_id,
+                metodo="semiautomatico",
+                area_cima=area_cima,
+                area_baixo=area_baixo,
+                taxa=taxa
+            )
+
+        # Caminho das imagens processadas
+        pasta = (
+            PASTA_PROCESSADAS
+            / str(user_id)
+            / str(dados.image_id)
+            / "semiautomatico"
+        )
+
+        pasta_temporaria = pasta.with_name(
+            f"{pasta.name}_{uuid4().hex}.tmp"
+        )
+
+        backup_criado = False
+        salvamento_iniciado = False
+
+        try:
+
+            # Preservação das imagens anteriores
+            if pasta.exists():
+
+                pasta.rename(pasta_temporaria)
+                backup_criado = True
+
+            # Armazenamento das novas imagens
+            salvamento_iniciado = True
+
+            salvar_imagens_processadas(
+                user_id,
+                dados.image_id,
+                nova_diluicao.metodo,
+                imagens
+            )
+
+            # Criação ou atualização no banco
+            session.add(nova_diluicao)
+            session.commit()
+
+        except Exception as erro:
+
+            session.rollback()
+
+            # Remoção das novas imagens
+            if salvamento_iniciado and pasta.exists():
+                shutil.rmtree(pasta)
+
+            # Recuperação das imagens anteriores
+            if backup_criado:
+                pasta_temporaria.rename(pasta)
+
+            if isinstance(erro, HTTPException):
+                raise
+
+            raise HTTPException(
+                status_code=500,
+                detail="Erro ao salvar a análise."
+            ) from erro
+
+        # Exclusão das imagens antigas após o sucesso
         if backup_criado:
-            pasta_temporaria.rename(pasta)
 
-        if isinstance(erro, HTTPException):
-            raise
+            shutil.rmtree(
+                pasta_temporaria,
+                ignore_errors=True
+            )
 
-        raise HTTPException(
-            status_code=500,
-            detail="Erro ao salvar a análise."
-        ) from erro
+        # Exclusão do processamento temporário
+        del PROCESSAMENTOS_TEMPORARIOS[chave]
 
-    # Exclusão das imagens antigas após o sucesso
-    if backup_criado:
-        shutil.rmtree(pasta_temporaria, ignore_errors=True)
+        session.refresh(nova_diluicao)
 
-    session.refresh(nova_diluicao)
-
-    return DilutionResponse.model_validate(nova_diluicao)
+        return DilutionResponse.model_validate(
+            nova_diluicao
+        )
 
 
 

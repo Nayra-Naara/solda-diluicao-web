@@ -122,3 +122,78 @@ def segmentar_solda(x: int, y: int, imagem: np.ndarray) -> np.ndarray:
         )
 
     return mask
+
+
+
+# Segmentação para o método semiautomático
+def segmentar_solda_semiautomatica(
+    pontos: list,
+    labels: list,
+    imagem: np.ndarray
+) -> np.ndarray:
+
+    altura, largura = imagem.shape[:2]
+
+    # Validação dos pontos
+    if len(pontos) == 0:
+        raise ValueError("Nenhum ponto foi selecionado.")
+
+    if len(pontos) != len(labels):
+        raise ValueError(
+            "A quantidade de pontos e labels deve ser igual."
+        )
+
+    if any(label not in (0, 1) for label in labels):
+        raise ValueError("Os labels devem ser 0 ou 1.")
+
+    if 1 not in labels:
+        raise ValueError(
+            "Selecione pelo menos um ponto positivo."
+        )
+
+    for x, y in pontos:
+
+        if not (0 <= x < largura and 0 <= y < altura):
+            raise ValueError(
+                "Ponto fora dos limites da imagem."
+            )
+
+    # Conversão dos pontos e labels
+    input_points = np.array(
+        pontos,
+        dtype=np.float32
+    )
+
+    input_labels = np.array(
+        labels,
+        dtype=np.int32
+    )
+
+    # Carregamento do SAM
+    sam = carregar_sam()
+    predictor = SamPredictor(sam)
+
+    img_rgb = cv2.cvtColor(
+        imagem,
+        cv2.COLOR_GRAY2RGB
+    )
+
+    predictor.set_image(img_rgb)
+
+    # Segmentação SAM
+    masks, _, _ = predictor.predict(
+        point_coords=input_points,
+        point_labels=input_labels,
+        multimask_output=False
+    )
+
+    mask = masks[0].astype(np.uint8) * 255
+
+    # Verifica se a máscara está vazia
+    if not np.any(mask):
+        raise ValueError(
+            "Não foi possível segmentar a solda "
+            "com os pontos selecionados."
+        )
+
+    return mask
