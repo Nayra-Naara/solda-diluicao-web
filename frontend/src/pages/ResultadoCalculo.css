@@ -1,0 +1,148 @@
+.resultado-calculo-page {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 20px;
+    box-sizing: border-box;
+}
+
+/* Cabeçalho */
+
+.resultado-calculo-cabecalho {
+    text-align: center;
+}
+
+.resultado-calculo-cabecalho h1 {
+    color: #891D25;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.resultado-calculo-cabecalho p {
+    color: #555;
+    font-size: 16px;
+}
+
+/* Identificação da análise */
+
+.resultado-calculo-identificacao {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 15px 20px;
+    background-color: #EDE6DF;
+    border-radius: 8px;
+    font-size: 15px;
+    color: #555;
+}
+
+.resultado-calculo-identificacao strong {
+    color: #891D25;
+    overflow-wrap: anywhere;
+}
+
+/* Destaque da taxa de diluição */
+
+.resultado-calculo-taxa {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 30px;
+    background-color: #891D25;
+    color: white;
+    border-radius: 10px;
+}
+
+.resultado-calculo-taxa h2 {
+    font-size: 20px;
+    font-weight: normal;
+    color: white;
+    margin: 0;
+}
+
+.resultado-calculo-taxa strong {
+    font-size: 48px;
+    font-weight: bold;
+    color: white;
+}
+
+/* Botões de navegação */
+
+.resultado-calculo-acoes {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding-top: 15px;
+}
+
+.resultado-calculo-acoes button {
+    flex: 1;
+    min-width: 220px;
+    padding: 14px 20px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Realizar novo cálculo */
+
+.botao-novo-calculo {
+    background-color: transparent;
+    border: 2px solid #891D25;
+    color: #891D25;
+}
+
+.botao-novo-calculo:hover {
+    background-color: #EDE6DF;
+}
+
+/* Ver resultados da imagem */
+
+.botao-ver-resultados {
+    background-color: #891D25;
+    border: 2px solid #891D25;
+    color: white;
+}
+
+.botao-ver-resultados:hover {
+    background-color: #6E1720;
+    border-color: #6E1720;
+}
+
+/* Responsividade */
+
+@media (max-width: 600px) {
+
+    .resultado-calculo-page {
+        padding: 20px 10px;
+    }
+
+    .resultado-calculo-cabecalho h1 {
+        font-size: 26px;
+    }
+
+    .resultado-calculo-identificacao {
+        flex-direction: column;
+    }
+
+    .resultado-calculo-taxa strong {
+        font-size: 38px;
+    }
+
+    .resultado-calculo-acoes {
+        flex-direction: column;
+    }
+
+    .resultado-calculo-acoes button {
+        width: 100%;
+        min-width: 0;
+    }
+}

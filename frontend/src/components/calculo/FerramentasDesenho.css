@@ -1,0 +1,105 @@
+.ferramentas-desenho {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+}
+
+/* Seleção das ferramentas */
+
+.ferramentas-desenho-tipos {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.ferramentas-desenho-tipos button {
+    min-width: 120px;
+    padding: 12px 20px;
+    background-color: white;
+    border: 2px solid #891D25;
+    border-radius: 6px;
+    color: #891D25;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Ferramenta selecionada */
+
+.ferramentas-desenho-tipos button.ativo {
+    background-color: #891D25;
+    color: white;
+}
+
+.ferramentas-desenho-tipos button:not(.ativo):hover:not(:disabled) {
+    background-color: #EAD8AD;
+}
+
+/* Botões de edição */
+
+.ferramentas-desenho-acoes {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.ferramentas-desenho-acoes button {
+    padding: 8px 15px;
+    background-color: #EDE6DF;
+    color: #333;
+    border: 1px solid #C9BDB2;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.ferramentas-desenho-acoes button:hover:not(:disabled) {
+    background-color: #D8CEC5;
+}
+
+/* Finalização do polígono */
+
+.ferramentas-desenho-acoes .botao-finalizar-contorno {
+    background-color: #16A34A;
+    border: 1px solid #16A34A;
+    color: white;
+    font-weight: bold;
+}
+
+.ferramentas-desenho-acoes .botao-finalizar-contorno:hover:not(:disabled) {
+    background-color: #15803D;
+}
+
+/* Botões desabilitados */
+
+.ferramentas-desenho button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Instrução da ferramenta selecionada */
+
+.ferramentas-desenho-instrucao {
+    text-align: center;
+    font-size: 14px;
+    color: #666;
+    padding: 5px;
+}
+
+/* Responsividade */
+
+@media (max-width: 600px) {
+
+    .ferramentas-desenho-tipos button {
+        flex: 1;
+        min-width: 90px;
+        padding: 10px;
+    }
+
+    .ferramentas-desenho-acoes button {
+        font-size: 13px;
+    }
+}

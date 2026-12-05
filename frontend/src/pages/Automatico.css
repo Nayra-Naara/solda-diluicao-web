@@ -1,0 +1,156 @@
+.automatico-page {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 20px;
+    box-sizing: border-box;
+}
+
+/* Cabeçalho */
+
+.automatico-cabecalho {
+    text-align: center;
+}
+
+.automatico-cabecalho h1 {
+    color: #891D25;
+    margin-bottom: 10px;
+    font-size: 32px;
+}
+
+.automatico-cabecalho p {
+    color: #555;
+    font-size: 16px;
+}
+
+/* Seleção da imagem */
+
+.automatico-selecao {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.automatico-selecao button {
+    background-color: #891D25;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.automatico-selecao span {
+    color: #555;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+/* Visualização da imagem */
+
+.automatico-visualizacao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 20px;
+    background-color: #EDE6DF;
+    border-radius: 10px;
+    box-sizing: border-box;
+}
+
+.automatico-visualizacao img {
+    display: block;
+    max-width: 100%;
+    max-height: 500px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 6px;
+}
+
+/* Estado sem imagem */
+
+.automatico-vazio {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 300px;
+    border: 2px dashed #C9BDB2;
+    border-radius: 8px;
+    color: #666;
+    box-sizing: border-box;
+}
+
+/* Botão de processamento */
+
+.automatico-acoes {
+    display: flex;
+    justify-content: center;
+}
+
+.automatico-acoes button {
+    background-color: #891D25;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 14px 30px;
+    min-width: 220px;
+    max-width: 100%;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.automatico-selecao button:hover:not(:disabled),
+.automatico-acoes button:hover:not(:disabled) {
+    background-color: #6E1720;
+}
+
+/* Botões desabilitados */
+
+.automatico-selecao button:disabled,
+.automatico-acoes button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Mensagens de erro */
+
+.automatico-erro {
+    padding: 12px 15px;
+    background-color: #FEE2E2;
+    border: 1px solid #DC2626;
+    border-radius: 6px;
+    color: #B00020;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+/* Responsividade */
+
+@media (max-width: 600px) {
+
+    .automatico-page {
+        padding: 20px 10px;
+    }
+
+    .automatico-cabecalho h1 {
+        font-size: 26px;
+    }
+
+    .automatico-visualizacao {
+        padding: 10px;
+    }
+
+    .automatico-acoes button {
+        width: 100%;
+    }
+}

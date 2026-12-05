@@ -1,0 +1,115 @@
+.visualizar-mascara-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.visualizar-mascara-modal {
+    background-color: #EDE6DF;
+    width: 800px;
+    max-width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 12px;
+    padding: 25px;
+    box-sizing: border-box;
+}
+
+.visualizar-mascara-cabecalho {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.visualizar-mascara-cabecalho h2 {
+    color: #891D25;
+    margin: 0;
+}
+
+.visualizar-mascara-modal > p {
+    text-align: center;
+    color: #555;
+}
+
+/* Imagem segmentada */
+
+.visualizar-mascara-imagem {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.visualizar-mascara-imagem img {
+    display: block;
+    max-width: 100%;
+    max-height: 450px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 6px;
+}
+
+/* Pergunta de confirmação */
+
+.visualizar-mascara-pergunta {
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+/* Botões de confirmação */
+
+.visualizar-mascara-acoes {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #C9BDB2;
+}
+
+.visualizar-mascara-acoes button {
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Rejeitar segmentação */
+
+.botao-rejeitar-mascara {
+    background-color: #FEE2E2;
+    border: 1px solid #DC2626;
+    color: #DC2626;
+}
+
+.botao-rejeitar-mascara:hover:not(:disabled) {
+    background-color: #FECACA;
+}
+
+/* Confirmar segmentação */
+
+.botao-confirmar-mascara {
+    background-color: #16A34A;
+    border: 1px solid #16A34A;
+    color: white;
+}
+
+.botao-confirmar-mascara:hover:not(:disabled) {
+    background-color: #15803D;
+}
+
+/* Botões desabilitados */
+
+.visualizar-mascara-acoes button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

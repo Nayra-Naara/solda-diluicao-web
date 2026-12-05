@@ -1,0 +1,137 @@
+.manual-page {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 20px;
+    box-sizing: border-box;
+}
+
+/* Cabeçalho */
+
+.manual-cabecalho {
+    text-align: center;
+}
+
+.manual-cabecalho h1 {
+    color: #891D25;
+    margin-bottom: 10px;
+    font-size: 32px;
+}
+
+.manual-cabecalho p {
+    color: #555;
+    font-size: 16px;
+}
+
+/* Seleção da imagem */
+
+.manual-selecao {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.manual-selecao button {
+    background-color: #891D25;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.manual-selecao span {
+    color: #555;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+/* Editor de desenho */
+
+.manual-editor {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    width: 100%;
+    padding: 20px;
+    background-color: #EDE6DF;
+    border-radius: 10px;
+    box-sizing: border-box;
+}
+
+/* Botão de cálculo */
+
+.manual-acoes {
+    display: flex;
+    justify-content: center;
+}
+
+.manual-acoes button {
+    background-color: #891D25;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 14px 30px;
+    min-width: 220px;
+    max-width: 100%;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Efeito ao passar o mouse */
+
+.manual-selecao button:hover:not(:disabled),
+.manual-acoes button:hover:not(:disabled) {
+    background-color: #6E1720;
+}
+
+/* Botões desabilitados */
+
+.manual-selecao button:disabled,
+.manual-acoes button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Mensagens de erro */
+
+.manual-erro {
+    padding: 12px 15px;
+    background-color: #FEE2E2;
+    border: 1px solid #DC2626;
+    border-radius: 6px;
+    color: #B00020;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+/* Responsividade */
+
+@media (max-width: 600px) {
+
+    .manual-page {
+        padding: 20px 10px;
+    }
+
+    .manual-cabecalho h1 {
+        font-size: 26px;
+    }
+
+    .manual-editor {
+        padding: 10px;
+        gap: 15px;
+    }
+
+    .manual-acoes button {
+        width: 100%;
+        min-width: 0;
+    }
+}

@@ -1,0 +1,192 @@
+.semiautomatico-page {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 20px;
+    box-sizing: border-box;
+}
+
+/* Cabeçalho da página */
+
+.semiautomatico-cabecalho {
+    text-align: center;
+}
+
+.semiautomatico-cabecalho h1 {
+    color: #891D25;
+    margin-bottom: 10px;
+    font-size: 32px;
+}
+
+.semiautomatico-cabecalho p {
+    color: #555;
+    font-size: 16px;
+}
+
+/* Seleção da imagem */
+
+.semiautomatico-selecao {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.semiautomatico-selecao button {
+    background-color: #891D25;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.semiautomatico-selecao span {
+    color: #555;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+/* Editor de pontos */
+
+.semiautomatico-editor {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    padding: 20px;
+    background-color: #EDE6DF;
+    border-radius: 10px;
+    box-sizing: border-box;
+}
+
+/* Botão de processamento */
+
+.semiautomatico-acoes {
+    display: flex;
+    justify-content: center;
+}
+
+.semiautomatico-acoes button {
+    background-color: #891D25;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 14px 30px;
+    min-width: 220px;
+    max-width: 100%;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.semiautomatico-selecao button:hover:not(:disabled),
+.semiautomatico-acoes button:hover:not(:disabled) {
+    background-color: #6E1720;
+}
+
+.semiautomatico-selecao button:disabled,
+.semiautomatico-acoes button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Mensagens de erro */
+
+.semiautomatico-erro {
+    padding: 12px 15px;
+    background-color: #FEE2E2;
+    border: 1px solid #DC2626;
+    border-radius: 6px;
+    color: #B00020;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+/* Resultados da análise */
+
+.semiautomatico-resultados {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    padding-top: 25px;
+    border-top: 1px solid #C9BDB2;
+}
+
+.semiautomatico-resultados > h2 {
+    color: #891D25;
+    text-align: center;
+    margin: 0;
+}
+
+/* Indicadores numéricos */
+
+.semiautomatico-metricas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.semiautomatico-metricas > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background-color: #EDE6DF;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.semiautomatico-metricas span {
+    color: #555;
+    font-size: 14px;
+}
+
+.semiautomatico-metricas strong {
+    color: #891D25;
+    font-size: 24px;
+    overflow-wrap: anywhere;
+}
+
+/* Destaque da taxa de diluição */
+
+.semiautomatico-metricas > div:last-child {
+    background-color: #891D25;
+}
+
+.semiautomatico-metricas > div:last-child span,
+.semiautomatico-metricas > div:last-child strong {
+    color: white;
+}
+
+/* Responsividade */
+
+@media (max-width: 600px) {
+
+    .semiautomatico-page {
+        padding: 20px 10px;
+    }
+
+    .semiautomatico-cabecalho h1 {
+        font-size: 26px;
+    }
+
+    .semiautomatico-editor {
+        padding: 10px;
+    }
+
+    .semiautomatico-metricas {
+        grid-template-columns: 1fr;
+    }
+
+    .semiautomatico-acoes button {
+        width: 100%;
+    }
+}
