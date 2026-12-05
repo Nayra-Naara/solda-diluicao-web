@@ -25,7 +25,7 @@ export default function Home({ onCalcular, onExplicacao }) {
 
             <button
               className = "btn-primary"
-              onClick={onCalcular}
+              onClick = {onCalcular}
             >
               Escolher modo de cálculo
               <span className = "button-arrow">➜</span>
@@ -42,7 +42,7 @@ export default function Home({ onCalcular, onExplicacao }) {
           </div>
         </div>
 
-        <div className="weld-card">
+        <div className = "weld-card">
 
           <div className = "diagram-header">
             <span>SEÇÃO TRANSVERSAL</span>
