@@ -1,4 +1,4 @@
-from fastapi import APIRouter, UploadFile, File, Form
+from fastapi import APIRouter, UploadFile, File, Form, Response
 
 from app.database import SessionDep
 from app.services.authentication import UserDep
@@ -6,6 +6,7 @@ from app.services.authentication import UserDep
 from app.modules.dilution.schemas import (
     ManualRequest,
     SemiAutomaticRequest,
+    SemiAutomaticResponse,
     AutomaticRequest,
     DilutionResponse
 )
@@ -52,14 +53,34 @@ def rota_calculo_manual(
 
 
 # Cálculo semiautomático
-@router.post("/semiautomatico", response_model=DilutionResponse, status_code=201)
+@router.post(
+    "/semiautomatico",
+    response_model=SemiAutomaticResponse | DilutionResponse,
+    status_code=200,
+    responses={
+        201: {
+            "model": DilutionResponse,
+            "description": "Análise criada com sucesso."
+        }
+    }
+)
 def rota_calculo_semiautomatico(
     session: SessionDep,
     user_id: UserDep,
-    dados: SemiAutomaticRequest
+    dados: SemiAutomaticRequest,
+    response: Response
 ):
 
-    return calculo_semiautomatico(session, dados, user_id)
+    resultado = calculo_semiautomatico(
+        session,
+        dados,
+        user_id
+    )
+
+    if dados.confirmar:
+        response.status_code = 201
+
+    return resultado
 
 
 # Cálculo automático
@@ -141,7 +162,11 @@ def rota_atualizar_manual(
 
 
 # Atualizar análise semiautomática
-@router.put("/semiautomatico", response_model=DilutionResponse, status_code=200)
+@router.put(
+    "/semiautomatico",
+    response_model=SemiAutomaticResponse | DilutionResponse,
+    status_code=200
+)
 def rota_atualizar_semiautomatico(
     session: SessionDep,
     user_id: UserDep,
