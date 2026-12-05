@@ -431,3 +431,136 @@
     font-size: 12px;
   }
 }
+
+/* Modal de confirmação de exclusão */
+
+.resultados-modal-overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.45);
+    padding: 20px;
+    box-sizing: border-box;
+    z-index: 1000;
+}
+
+
+/* Caixa do modal */
+
+.resultados-modal {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+    max-width: 450px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 30px;
+    background-color: #FFFFFF;
+    border-radius: 12px;
+    box-sizing: border-box;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+.resultados-modal h2 {
+    margin: 0;
+    color: #891D25;
+    font-size: 24px;
+}
+
+.resultados-modal p {
+    margin: 0;
+    color: #333333;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+
+/* Aviso de exclusão */
+
+.resultados-modal .resultados-modal-aviso {
+    color: #777777;
+    font-size: 13px;
+}
+
+
+/* Mensagem de erro */
+
+.resultados-modal .resultados-modal-erro {
+    padding: 10px 12px;
+    background-color: #FEE2E2;
+    border-radius: 6px;
+    color: #B91C1C;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+
+/* Botões do modal */
+
+.resultados-modal-acoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.resultados-modal-acoes button {
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+
+/* Botão de cancelar */
+
+.resultados-modal-cancelar {
+    background-color: transparent;
+    border: 1px solid #891D25;
+    color: #891D25;
+}
+
+.resultados-modal-cancelar:hover:not(:disabled) {
+    background-color: #EDE6DF;
+}
+
+
+/* Botão de deletar */
+
+.resultados-modal-deletar {
+    background-color: #891D25;
+    border: 1px solid #891D25;
+    color: #FFFFFF;
+}
+
+.resultados-modal-deletar:hover:not(:disabled) {
+    background-color: #6E1720;
+}
+
+
+/* Botões desabilitados */
+
+.resultados-modal-acoes button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* Responsividade */
+
+@media (max-width: 480px) {
+
+    .resultados-modal {
+        padding: 20px;
+    }
+
+    .resultados-modal-acoes button {
+        flex: 1;
+        padding: 10px;
+    }
+}
