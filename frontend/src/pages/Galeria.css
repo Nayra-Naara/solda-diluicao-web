@@ -1,0 +1,150 @@
+.galeria-page {
+  min-height: calc(100vh - 79px);
+  background: linear-gradient(110deg, #8F2027, #FF3826, #FF704D);
+  color: white;
+  padding: 42px 5.2%;
+}
+
+.galeria-container {
+  width: 100%;
+  max-width: 1450px;
+  margin: 0 auto;
+}
+
+.galeria-titulo {
+  font-size: 40px;
+  font-weight: 500;
+  margin: 0 0 14px;
+}
+
+.galeria-status-filtros,
+.galeria-metodos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 17px;
+}
+
+.filtro-status,
+.filtro-metodo {
+  border: 2px solid #F1D8A8;
+  border-radius: 30px;
+  background: transparent;
+  color: #F1D8A8;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 9px 28px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.filtro-status.selecionado,
+.filtro-metodo.selecionado {
+  background: #F1D8A8;
+  color: #FF3826;
+}
+
+.filtro-status:hover,
+.filtro-metodo:hover {
+  background: #F1D8A8;
+  color: #FF3826;
+}
+
+.galeria-instrucao {
+  margin: 18px 0 16px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.galeria-acoes {
+  margin: 28px 0;
+}
+
+.botao-adicionar-imagem {
+  border: none;
+  border-radius: 25px;
+  padding: 12px 24px;
+  background: white;
+  color: #E6382B;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.botao-adicionar-imagem:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.galeria-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 35px;
+}
+
+.galeria-card {
+  min-width: 0;
+  padding: 27px 25px 22px;
+  border: none;
+  border-radius: 12px;
+  background: #F8FBFA;
+  color: #202020;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.galeria-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.4);
+}
+
+.galeria-card-imagem {
+  display: block;
+  width: 100%;
+  height: 196px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.galeria-card-conteudo {
+  padding-top: 32px;
+}
+
+.galeria-card-conteudo h3 {
+  margin: 16px 0 14px;
+  font-size: 26px;
+  font-weight: 650;
+}
+
+.galeria-card-conteudo p {
+  margin: 0;
+  color: #505050;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.galeria-vazia {
+  margin-top: 35px;
+  font-size: 17px;
+}
+
+@media (max-width: 1100px) {
+  .galeria-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .galeria-page {
+    padding: 30px 20px;
+  }
+
+  .galeria-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .galeria-card-imagem {
+    height: 220px;
+  }
+}

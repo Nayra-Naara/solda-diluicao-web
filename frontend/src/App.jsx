@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 
 import Header from "./components/Header";
@@ -7,6 +6,7 @@ import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Cadastro from "./pages/Cadastro";
 import Explicacao from "./pages/Explicacao";
+import Galeria from "./pages/Galeria";
 import ModosCalculo from "./pages/ModosCalculo";
 
 import "./index.css";
@@ -16,12 +16,12 @@ import { loginUsuario } from "./services/auth";
 function App() {
   const [tela, setTela] = useState("home");
 
-  // Estado de autenticação
+  //estado de autenticação
   const [autenticado, setAutenticado] = useState(
     () => !!sessionStorage.getItem("token")
   );
 
-  // Abre os modos somente para usuários autenticados
+  //abre os modos somente para usuários autenticados
   function acessarModos() {
     if (autenticado) {
       setTela("modos");
@@ -30,7 +30,7 @@ function App() {
     }
   }
 
-  // Autenticação pelo backend
+  //autenticação pelo backend
   async function handleLogin(usuario, senha) {
     try {
       const resposta = await loginUsuario(usuario, senha);
@@ -41,14 +41,14 @@ function App() {
 
       alert(resposta.message);
 
-      setTela("modos");
+      setTela("home");
 
     } catch (erro) {
       alert(erro.message);
     }
   }
 
-  // Sai da sessão
+  //sai da sessão
   function sair() {
     sessionStorage.removeItem("token");
 
@@ -57,7 +57,7 @@ function App() {
     setTela("home");
   }
 
-  // Seleciona uma modalidade
+  //seleciona uma modalidade
   function selecionarModalidade(modalidade) {
     if (!autenticado) {
       setTela("login");
@@ -80,12 +80,13 @@ function App() {
         onExplicacao = {() => setTela("explicacao")}
         onGaleria = {() => setTela(autenticado ? "galeria" : "login")}
         onLogin = {() => setTela("login")}
-        onSair = {sair}
+        onLogout = {sair}
       />
 
       {tela === "home" && (
         <Home
           onCalcular = {acessarModos}
+          onExplicacao = {() => setTela("explicacao")}
         />
       )}
 
@@ -115,10 +116,7 @@ function App() {
       )}
 
       {tela === "galeria" && autenticado && (
-        <main className = "main-content">
-          <h2>Galeria</h2>
-          <p>Em breve, você poderá visualizar as macrografias.</p>
-        </main>
+        <Galeria />
       )}
 
     </div>

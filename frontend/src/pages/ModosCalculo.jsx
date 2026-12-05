@@ -5,7 +5,7 @@ export default function ModosCalculo({ onSelecionar }) {
     {
       id: "manual",
       titulo: "Manual",
-      descricao: "Delimitação da área pelo operador",
+      descricao: "Delimitação da área pelo usuário",
       imagem: "/images/macrografia-manual.jpg",
     },
     {

@@ -1,4 +1,3 @@
-
 import "./Header.css";
 
 export default function Header({
@@ -9,7 +8,7 @@ export default function Header({
   onExplicacao,
   onGaleria,
   onLogin,
-  onSair
+  onLogout
 }) {
   return (
     <header className = "header">
@@ -66,9 +65,9 @@ export default function Header({
         {/* Botão de acesso ou saída */}
         <button
           className = {`nav-login ${telaAtual === "login" ? "nav-active" : ""}`}
-          onClick = {autenticado ? onSair : onLogin}
+          onClick = {autenticado ? onLogout : onLogin}
         >
-          {autenticado ? "Sair" : "Log in"}
+          {autenticado ? "Log out" : "Log in"}
           <span className = "nav-arrow">➜</span>
         </button>
 
