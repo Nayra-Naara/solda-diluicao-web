@@ -1,0 +1,33 @@
+services:
+
+  backend:
+    build:
+      context: ./backend
+      args:
+        TORCH_VARIANT: cpu
+
+    image: solda-backend:cpu
+    container_name: solda-backend
+
+    ports:
+      - "8000:8000"
+
+    env_file:
+      - ./backend/.env
+
+    volumes:
+      - ./backend/storage:/app/storage
+      - ./backend/weights:/app/weights:ro
+
+  frontend:
+    build:
+      context: ./frontend
+
+    image: solda-frontend
+    container_name: solda-frontend
+
+    ports:
+      - "5173:5173"
+
+    depends_on:
+      - backend

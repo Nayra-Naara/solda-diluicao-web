@@ -1,0 +1,23 @@
+# Dependências locais
+node_modules/
+
+# Arquivos de build
+dist/
+
+# Variáveis de ambiente
+.env
+.env.local
+.env.*.local
+
+# Git
+.git/
+.gitignore
+
+# Logs
+*.log
+
+# Documentação
+README.md
+
+# Cache
+.vite/
