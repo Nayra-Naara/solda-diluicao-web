@@ -3,6 +3,8 @@ import IndicadorMetrica from "../components/resultados/IndicadorMetrica";
 import GraficoComparacao from "../components/resultados/GraficoComparacao";
 import GraficoAreas from "../components/resultados/GraficoAreas";
 import DiferencaMetodos from "../components/resultados/DiferencaMetodos";
+import { useState } from "react";
+import { deletarAnalise } from "../services/dilution";
 
 import "./Resultados.css";
 
@@ -25,8 +27,64 @@ function Resultados({
   imagem,
   resultados = [],
   imagensProcessadas = {},
-  onVoltar
+  onVoltar,
+  token,
+  onAnaliseDeletada
 }) {
+  // Controle da exclusão de análises
+  const [analiseSelecionada, setAnaliseSelecionada] = useState(null);
+  const [deletando, setDeletando] = useState(false);
+  const [erroExclusao, setErroExclusao] = useState("");
+
+
+  // Abrir confirmação de exclusão
+  function solicitarExclusao(analise) {
+
+    setErroExclusao("");
+    setAnaliseSelecionada(analise);
+  }
+
+
+  // Cancelar exclusão
+  function cancelarExclusao() {
+
+    if (deletando) return;
+
+    setAnaliseSelecionada(null);
+    setErroExclusao("");
+  }
+
+
+  // Confirmar exclusão
+  async function confirmarExclusao() {
+
+    if (!analiseSelecionada || deletando) return;
+
+    setDeletando(true);
+    setErroExclusao("");
+
+    try {
+
+      await deletarAnalise(
+        analiseSelecionada.id,
+        token
+      );
+
+      onAnaliseDeletada(analiseSelecionada);
+
+      setAnaliseSelecionada(null);
+
+    } catch (erro) {
+
+      setErroExclusao(
+        erro.message || "Não foi possível deletar a análise."
+      );
+
+    } finally {
+
+      setDeletando(false);
+    }
+  }
   const quantidade = resultados.length;
 
   const taxas = resultados.map(
@@ -273,26 +331,109 @@ function Resultados({
         <div className="resultados-metodos-grid">
 
           {METODOS.map((metodo) => (
+
             <ResultadoMetodo
               key={metodo.id}
               metodo={metodo.nome}
+
               resultado={
                 resultados.find(
                   (item) => item.metodo === metodo.id
                 ) || null
               }
+
               imagem={
                 imagensProcessadas[metodo.id] || null
               }
+
+              onDeletar={solicitarExclusao}
+
+              deletando={deletando}
             />
+
           ))}
 
         </div>
 
       </section>
 
-      {/* O gráfico de comparação das áreas
-          será acrescentado na próxima etapa. */}
+
+      {/* Modal de confirmação de exclusão */}
+
+      {analiseSelecionada && (
+
+        <div
+          className="resultados-modal-overlay"
+          onClick={cancelarExclusao}
+        >
+
+          <div
+            className="resultados-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="titulo-exclusao"
+            onClick={(evento) => evento.stopPropagation()}
+          >
+
+            <h2 id="titulo-exclusao">
+              Deletar análise
+            </h2>
+
+            <p>
+              Tem certeza de que deseja deletar a análise
+              do método{" "}
+
+              <strong>
+                {
+                  METODOS.find(
+                    metodo =>
+                      metodo.id === analiseSelecionada.metodo
+                  )?.nome
+                }
+              </strong>?
+            </p>
+
+            <p className="resultados-modal-aviso">
+              Esta ação não poderá ser desfeita.
+              A imagem original e as demais análises
+              serão preservadas.
+            </p>
+
+            {erroExclusao && (
+
+              <p className="resultados-modal-erro" role="alert">
+                {erroExclusao}
+              </p>
+
+            )}
+
+            <div className="resultados-modal-acoes">
+
+              <button
+                type="button"
+                className="resultados-modal-cancelar"
+                onClick={cancelarExclusao}
+                disabled={deletando}
+              >
+                Cancelar
+              </button>
+
+              <button
+                type="button"
+                className="resultados-modal-deletar"
+                onClick={confirmarExclusao}
+                disabled={deletando}
+              >
+                {deletando ? "Deletando..." : "Deletar"}
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      )}
 
     </main>
   );

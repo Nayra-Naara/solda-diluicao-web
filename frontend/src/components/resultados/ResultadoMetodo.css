@@ -266,3 +266,93 @@
     padding: 14px;
   }
 }
+
+
+/* Ações do cabeçalho */
+
+.resultado-metodo-acoes {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+
+/* Menu de opções */
+
+.resultado-metodo-menu {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+
+/* Botão de três pontinhos */
+
+.resultado-metodo-menu-botao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background-color: transparent;
+    color: #555;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.resultado-metodo-menu-botao:hover {
+    background-color: #EDE6DF;
+}
+
+.resultado-metodo-menu-botao:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* Menu suspenso */
+
+.resultado-metodo-menu-opcoes {
+    position: absolute;
+    top: calc(100% + 5px);
+    right: 0;
+    min-width: 170px;
+    padding: 5px;
+    background-color: #FFFFFF;
+    border: 1px solid #DDDDDD;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    z-index: 20;
+}
+
+
+/* Opção de deletar análise */
+
+.resultado-metodo-deletar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 10px 12px;
+    background-color: transparent;
+    border: none;
+    border-radius: 5px;
+    color: #B91C1C;
+    font-size: 14px;
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.resultado-metodo-deletar:hover {
+    background-color: #FEE2E2;
+}
+
+.resultado-metodo-deletar:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
