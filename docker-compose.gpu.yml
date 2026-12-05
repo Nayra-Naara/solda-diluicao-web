@@ -1,0 +1,10 @@
+services:
+
+  backend:
+    build:
+      args:
+        TORCH_VARIANT: cu121
+
+    image: solda-backend:gpu
+
+    gpus: all

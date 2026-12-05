@@ -1,0 +1,29 @@
+# Ambiente virtual
+.venv/
+venv/
+
+# Cache do Python
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+
+# Variáveis de ambiente
+.env
+
+# Banco de dados e imagens
+storage/
+*.db
+
+# Pesos dos modelos
+weights/
+
+# Testes
+testes/
+.pytest_cache/
+
+# Git
+.git/
+.gitignore
+
+# Documentação
+README.md
