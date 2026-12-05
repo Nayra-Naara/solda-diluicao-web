@@ -35,7 +35,8 @@ def rota_calculo_manual(
     image_id: int = Form(..., gt=0),
     area_cima: float = Form(..., ge=0),
     area_baixo: float = Form(..., ge=0),
-    imagem_desenhada: UploadFile = File(...)
+    imagem_desenhada: UploadFile = File(...),
+    imagem_areas: UploadFile = File(...)
 ):
 
     dados = ManualRequest(
@@ -45,10 +46,12 @@ def rota_calculo_manual(
     )
 
     return calculo_manual(
-        session,
-        dados,
-        imagem_desenhada,
-        user_id
+        session=session,
+        dados=dados,
+        imagem_desenhada=imagem_desenhada,
+        imagem_areas=imagem_areas,
+        user_id=user_id,
+        atualizar=False
     )
 
 
@@ -143,7 +146,8 @@ def rota_atualizar_manual(
     image_id: int = Form(..., gt=0),
     area_cima: float = Form(..., ge=0),
     area_baixo: float = Form(..., ge=0),
-    imagem_desenhada: UploadFile = File(...)
+    imagem_desenhada: UploadFile = File(...),
+    imagem_areas: UploadFile = File(...)
 ):
 
     dados = ManualRequest(
@@ -153,10 +157,11 @@ def rota_atualizar_manual(
     )
 
     return calculo_manual(
-        session,
-        dados,
-        imagem_desenhada,
-        user_id,
+        session=session,
+        dados=dados,
+        imagem_desenhada=imagem_desenhada,
+        imagem_areas=imagem_areas,
+        user_id=user_id,
         atualizar=True
     )
 

@@ -114,6 +114,12 @@ export async function calcularManual(
         "01_desenho_manual.png"
     );
 
+    formulario.append(
+        "imagem_areas",
+        dados.imagem_areas,
+        "02_areas.png"
+    );
+
     return requisicao("/dilution/manual", {
         method: atualizar ? "PUT" : "POST",
         headers: {

@@ -66,6 +66,7 @@ def calculo_manual(
     session: Session,
     dados: ManualRequest,
     imagem_desenhada: UploadFile,
+    imagem_areas: UploadFile,
     user_id: int,
     atualizar: bool = False
 ) -> DilutionResponse:
@@ -141,6 +142,54 @@ def calculo_manual(
             detail="Não foi possível carregar a imagem desenhada."
         )
 
+    # Leitura da imagem das áreas coloridas
+    conteudo_areas = imagem_areas.file.read(tamanho_maximo + 1)
+
+    # Verificação do tamanho
+    if len(conteudo_areas) > tamanho_maximo:
+        raise HTTPException(
+            status_code=413,
+            detail="A imagem das áreas excede o tamanho máximo de 10 MB."
+        )
+
+    # Verificação do conteúdo
+    if not conteudo_areas:
+        raise HTTPException(
+            status_code=400,
+            detail="A imagem das áreas está vazia."
+        )
+
+    # Conversão da imagem para NumPy
+    buffer_areas = np.frombuffer(
+        conteudo_areas,
+        dtype=np.uint8
+    )
+
+    try:
+        img_areas = cv2.imdecode(
+            buffer_areas,
+            cv2.IMREAD_COLOR
+        )
+
+    except cv2.error as erro:
+        raise HTTPException(
+            status_code=400,
+            detail="Imagem das áreas inválida."
+        ) from erro
+
+    if img_areas is None:
+        raise HTTPException(
+            status_code=400,
+            detail="Não foi possível carregar a imagem das áreas."
+        )
+
+    # Verificação das dimensões
+    if img_areas.shape[:2] != img_desenho.shape[:2]:
+        raise HTTPException(
+            status_code=400,
+            detail="As imagens enviadas possuem dimensões diferentes."
+        )
+
     # Áreas informadas pelo usuário
     area_cima = dados.area_cima
     area_baixo = dados.area_baixo
@@ -155,9 +204,10 @@ def calculo_manual(
             detail=str(erro)
         )
 
-    # Imagem que será armazenada
+    # Imagens que serão armazenadas
     imagens = {
-        "01_desenho_manual.png": img_desenho
+        "01_desenho_manual.png": img_desenho,
+        "02_areas.png": img_areas
     }
 
     # Criação do registro da análise

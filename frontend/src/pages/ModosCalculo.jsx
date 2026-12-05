@@ -2,24 +2,24 @@ import "./ModosCalculo.css";
 
 export default function ModosCalculo({ onSelecionar }) {
   const modalidades = [
-    {
-      id: "manual",
-      titulo: "Manual",
-      descricao: "Delimitação da área pelo usuário",
-      imagem: "/images/macrografia-manual.jpg",
-    },
-    {
-      id: "semiautomatica",
-      titulo: "Semiautomática",
-      descricao: "Seleção do ponto semente",
-      imagem: "/images/macrografia-semiautomatica.jpg",
-    },
-    {
-      id: "automatica",
-      titulo: "Automática",
-      descricao: "Processamento sem intervenção",
-      imagem: "/images/macrografia-automatica.jpg",
-    },
+      {
+          id: "manual",
+          titulo: "Manual",
+          descricao: "Delimitação da área pelo usuário",
+          imagem: "/images/macrografia-manual.jpg",
+      },
+      {
+          id: "semiautomatico",
+          titulo: "Semiautomática",
+          descricao: "Seleção do ponto semente",
+          imagem: "/images/macrografia-semiautomatica.jpg",
+      },
+      {
+          id: "automatico",
+          titulo: "Automática",
+          descricao: "Processamento sem intervenção",
+          imagem: "/images/macrografia-automatica.jpg",
+      },
   ];
 
   return (

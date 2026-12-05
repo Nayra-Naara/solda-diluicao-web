@@ -244,7 +244,8 @@ export default function Manual({
                 image_id: imagem.id,
                 area_cima: areas.area_cima,
                 area_baixo: areas.area_baixo,
-                imagem_desenhada: areas.imagem_desenhada
+                imagem_desenhada: areas.imagem_desenhada,
+                imagem_areas: areas.imagem_areas
             };
 
             // Executar cálculo manual
