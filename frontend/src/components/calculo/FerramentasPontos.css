@@ -1,0 +1,95 @@
+.ferramentas-pontos {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+}
+
+/* Seleção do tipo de ponto */
+
+.ferramentas-pontos-tipos {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.ferramentas-pontos-tipos button {
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    background-color: white;
+}
+
+/* Ponto positivo */
+
+.botao-ponto-positivo {
+    border: 2px solid #16A34A;
+    color: #16A34A;
+}
+
+.botao-ponto-positivo.ativo {
+    background-color: #16A34A;
+    color: white;
+}
+
+.botao-ponto-positivo:not(.ativo):hover {
+    background-color: #DCFCE7;
+}
+
+/* Ponto negativo */
+
+.botao-ponto-negativo {
+    border: 2px solid #DC2626;
+    color: #DC2626;
+}
+
+.botao-ponto-negativo.ativo {
+    background-color: #DC2626;
+    color: white;
+}
+
+.botao-ponto-negativo:not(.ativo):hover {
+    background-color: #FEE2E2;
+}
+
+/* Botões de edição */
+
+.ferramentas-pontos-acoes {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.ferramentas-pontos-acoes button {
+    padding: 8px 15px;
+    background-color: #EDE6DF;
+    color: #333;
+    border: 1px solid #C9BDB2;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.ferramentas-pontos-acoes button:hover:not(:disabled) {
+    background-color: #D8CEC5;
+}
+
+/* Botões desabilitados */
+
+.ferramentas-pontos button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Instrução de uso */
+
+.ferramentas-pontos-instrucao {
+    text-align: center;
+    font-size: 14px;
+    color: #666;
+    padding: 5px;
+}

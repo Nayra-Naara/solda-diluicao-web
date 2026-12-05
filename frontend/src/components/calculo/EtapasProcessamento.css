@@ -1,0 +1,141 @@
+.etapas-processamento {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    padding: 20px;
+    background-color: #EDE6DF;
+    border-radius: 10px;
+    box-sizing: border-box;
+}
+
+.etapas-processamento h2 {
+    color: #891D25;
+    text-align: center;
+    margin: 0;
+}
+
+/* Identificação da etapa atual */
+
+.etapas-processamento-titulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.etapas-processamento-titulo h3 {
+    margin: 0;
+    color: #333;
+}
+
+.etapas-processamento-titulo span {
+    font-size: 14px;
+    color: #666;
+}
+
+/* Visualização da imagem principal */
+
+.etapas-processamento-visualizacao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    width: 100%;
+}
+
+.etapas-processamento-visualizacao img {
+    display: block;
+    min-width: 0;
+    max-width: calc(100% - 110px);
+    max-height: 450px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 6px;
+}
+
+/* Setas de navegação */
+
+.etapas-processamento-visualizacao button {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    background-color: #891D25;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.etapas-processamento-visualizacao button:hover:not(:disabled) {
+    background-color: #6E1720;
+}
+
+.etapas-processamento-visualizacao button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+/* Miniaturas das etapas */
+
+.etapas-processamento-miniaturas {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding: 10px 0;
+}
+
+.etapa-miniatura {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    width: 140px;
+    padding: 8px;
+    background-color: white;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.etapa-miniatura img {
+    width: 100%;
+    height: 85px;
+    object-fit: contain;
+    background-color: #222;
+    border-radius: 4px;
+}
+
+.etapa-miniatura span {
+    font-size: 13px;
+    color: #333;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.etapa-miniatura:hover {
+    border-color: #891D25;
+}
+
+.etapa-miniatura.ativa {
+    border-color: #891D25;
+    background-color: #EAD8AD;
+}
+
+/* Estado sem imagens */
+
+.etapas-processamento-vazio {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+    background-color: #EDE6DF;
+    border: 2px dashed #C9BDB2;
+    border-radius: 8px;
+    color: #666;
+}

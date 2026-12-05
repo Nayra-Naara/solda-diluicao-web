@@ -1,0 +1,118 @@
+.selecionar-imagem-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.selecionar-imagem-modal {
+    background-color: #EDE6DF;
+    width: 750px;
+    max-width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.selecionar-imagem-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.selecionar-imagem-cabecalho h2 {
+    color: #891D25;
+    margin: 0;
+}
+
+.selecionar-imagem-cabecalho button {
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.selecionar-imagem-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.selecionar-imagem-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background-color: white;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.selecionar-imagem-item img {
+    width: 100%;
+    height: 110px;
+    object-fit: contain;
+    background-color: #222;
+    border-radius: 4px;
+}
+
+.selecionar-imagem-item span {
+    width: 100%;
+    font-size: 14px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.selecionar-imagem-item:hover {
+    border-color: #891D25;
+}
+
+.selecionar-imagem-item.selecionada {
+    border-color: #891D25;
+    background-color: #EAD8AD;
+}
+
+.selecionar-imagem-rodape {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 15px;
+    border-top: 1px solid #C9BDB2;
+}
+
+.selecionar-imagem-rodape button {
+    padding: 10px 18px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+}
+
+.selecionar-imagem-rodape button:first-child {
+    background-color: #D8CEC5;
+    color: #333;
+}
+
+.selecionar-imagem-rodape button:last-child {
+    background-color: #891D25;
+    color: white;
+}
+
+.selecionar-imagem-rodape button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.selecionar-imagem-erro {
+    color: #B00020;
+}
