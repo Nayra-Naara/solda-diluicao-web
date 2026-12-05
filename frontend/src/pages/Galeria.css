@@ -148,3 +148,273 @@
     height: 220px;
   }
 }
+
+/* Wrapper dos cards */
+
+.galeria-card-wrapper {
+    position: relative;
+    min-width: 0;
+}
+
+.galeria-card-wrapper .galeria-card {
+    width: 100%;
+    height: 100%;
+}
+
+
+/* Menu de três pontinhos */
+
+.galeria-card-menu {
+    position: absolute;
+    right: 12px;
+    bottom: 18px;
+    z-index: 5;
+}
+
+.galeria-card-conteudo {
+    padding-right: 45px;
+}
+
+.galeria-menu-botao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 6px;
+    background-color: transparent;
+    color: #65554B;
+    cursor: pointer;
+}
+
+.galeria-menu-botao:hover {
+    background-color: #EDE6DF;
+}
+
+
+/* Opções do menu */
+
+.galeria-menu-opcoes {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 5px);
+    min-width: 165px;
+    padding: 4px;
+    background-color: #FFFFFF;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    z-index: 20;
+}
+
+.galeria-menu-opcoes button {
+    display: block;
+    width: 100%;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 5px;
+    background-color: transparent;
+    text-align: left;
+    white-space: nowrap;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.galeria-menu-renomear {
+    color: #36271F;
+}
+
+.galeria-menu-renomear:hover {
+    background-color: #EDE6DF;
+}
+
+.galeria-menu-deletar {
+    color: #B91C1C;
+}
+
+.galeria-menu-deletar:hover {
+    background-color: #FEE2E2;
+}
+
+
+/* Imagem indisponível */
+
+.galeria-card-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background-color: #DDD2C8;
+    color: #65554B;
+    font-size: 14px;
+}
+
+
+/* Fundo do modal */
+
+.galeria-modal-overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.45);
+    z-index: 1000;
+}
+
+
+/* Caixa do modal */
+
+.galeria-modal {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+    max-width: 450px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 30px;
+    box-sizing: border-box;
+    background-color: #FFFFFF;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+.galeria-modal h2 {
+    margin: 0;
+    color: #891D25;
+    font-size: 24px;
+}
+
+.galeria-modal p {
+    margin: 0;
+    color: #333333;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+
+/* Campo de nome da imagem */
+
+.galeria-modal-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.galeria-modal-campo label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #36271F;
+}
+
+.galeria-modal-campo input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #C9BDB2;
+    border-radius: 6px;
+    background-color: #FAF8F5;
+    font-size: 14px;
+    outline: none;
+}
+
+.galeria-modal-campo input:focus {
+    border-color: #891D25;
+}
+
+.galeria-modal .galeria-modal-arquivo {
+    font-size: 13px;
+    color: #777777;
+    overflow-wrap: anywhere;
+}
+
+
+/* Avisos e erros */
+
+.galeria-modal .galeria-modal-aviso {
+    color: #777777;
+    font-size: 13px;
+}
+
+.galeria-modal .galeria-modal-erro,
+.galeria-erro {
+    padding: 12px;
+    border-radius: 6px;
+    background-color: #FEE2E2;
+    color: #B91C1C;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.galeria-erro button {
+    margin-top: 10px;
+    padding: 8px 14px;
+    border: 1px solid #B91C1C;
+    border-radius: 6px;
+    background-color: transparent;
+    color: #B91C1C;
+    cursor: pointer;
+}
+
+
+/* Botões dos modais */
+
+.galeria-modal-acoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.galeria-modal-acoes button {
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.galeria-modal-cancelar {
+    border: 1px solid #891D25;
+    background-color: transparent;
+    color: #891D25;
+}
+
+.galeria-modal-cancelar:hover:not(:disabled) {
+    background-color: #EDE6DF;
+}
+
+.galeria-modal-confirmar {
+    border: 1px solid #891D25;
+    background-color: #891D25;
+    color: #FFFFFF;
+}
+
+.galeria-modal-confirmar:hover:not(:disabled) {
+    background-color: #6E1720;
+}
+
+.galeria-modal-acoes button:disabled,
+.botao-adicionar-imagem:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* Responsividade */
+
+@media (max-width: 480px) {
+
+    .galeria-modal {
+        padding: 20px;
+    }
+
+    .galeria-modal-acoes button {
+        flex: 1;
+        padding: 10px;
+    }
+}

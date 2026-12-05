@@ -310,10 +310,34 @@ export async function calcularAreas(
         }
     );
 
+    // Exportar a imagem das áreas coloridas em PNG
+    const imagemAreasColoridas = await new Promise(
+        (resolve, reject) => {
+
+            canvasAreas.toBlob(blob => {
+
+                if (!blob) {
+
+                    reject(
+                        new Error(
+                            "Erro ao gerar a imagem das áreas."
+                        )
+                    );
+
+                    return;
+                }
+
+                resolve(blob);
+
+            }, "image/png");
+        }
+    );
+
     return {
         area_cima: areaCima,
         area_baixo: areaBaixo,
         imagem_desenhada: imagemDesenhada,
+        imagem_areas: imagemAreasColoridas,
         imagem_base64: canvas.toDataURL("image/png"),
         areas_base64: canvasAreas.toDataURL("image/png")
     };
