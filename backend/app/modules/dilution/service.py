@@ -31,9 +31,12 @@ from app.modules.dilution.constants import (
 from app.modules.image.models import Image
 from app.modules.image.constants import PASTA_IMAGENS
 
-from app.modules.dilution.algorithms.preprocessing import remover_ruido
 from app.modules.dilution.algorithms.enhancement import log, fol
 from app.modules.dilution.algorithms.seed import semente
+from app.modules.dilution.algorithms.preprocessing import (
+    remover_ruido,
+    filtrar_pontos_ruido
+)
 
 from app.modules.dilution.algorithms.segmentation import (
     segmentar_solda,
@@ -376,15 +379,12 @@ def calculo_semiautomatico(
                 remover_ruido(img)
             )
 
-            # Validação das coordenadas após o recorte
-            altura, largura = img_crop.shape[:2]
-
-            for x, y in pontos:
-
-                if not (0 <= x < largura and 0 <= y < altura):
-                    raise ValueError(
-                        "Ponto localizado na região de ruído da imagem."
-                    )
+            # Filtragem dos pontos localizados na região de ruído
+            pontos, labels = filtrar_pontos_ruido(
+                pontos,
+                labels,
+                linha_ruido
+            )
 
             # Transformação Log
             img_log = log(

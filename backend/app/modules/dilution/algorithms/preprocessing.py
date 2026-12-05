@@ -120,3 +120,27 @@ def remover_ruido(
     img_crop = img_sem_ruido[:linha_ruido, :].copy()
 
     return img_sem_ruido, img_crop, linha_ruido
+
+
+
+def filtrar_pontos_ruido(
+        pontos: list[list[int]],
+        labels: list[int],
+        linha_ruido: int
+    ) -> tuple[list[list[int]], list[int]]:
+
+    pontos_validos = []
+    labels_validos = []
+
+    for (x, y), label in zip(pontos, labels):
+
+        if y < linha_ruido:
+            pontos_validos.append([x, y])
+            labels_validos.append(label)
+
+    if not any(label == 1 for label in labels_validos):
+        raise ValueError(
+            "Selecione pelo menos um ponto positivo fora da região de ruído."
+        )
+
+    return pontos_validos, labels_validos
