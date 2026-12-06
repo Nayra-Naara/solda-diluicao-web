@@ -5,19 +5,19 @@ export default function ModosCalculo({ onSelecionar }) {
       {
           id: "manual",
           titulo: "Manual",
-          descricao: "Delimitação da área pelo usuário",
+          descricao: "Delimitação manual das áreas da solda.",
           imagem: "/images/macrografia-manual.jpg",
       },
       {
           id: "semiautomatico",
-          titulo: "Semiautomática",
-          descricao: "Seleção do ponto semente",
+          titulo: "Semiautomático",
+          descricao: "Segmentação a partir de um ponto semente.",
           imagem: "/images/macrografia-semiautomatica.jpg",
       },
       {
           id: "automatico",
-          titulo: "Automática",
-          descricao: "Processamento sem intervenção",
+          titulo: "Automático",
+          descricao: "Identificação e segmentação automática das regiões da solda.",
           imagem: "/images/macrografia-automatica.jpg",
       },
   ];
@@ -28,15 +28,15 @@ export default function ModosCalculo({ onSelecionar }) {
       {/*apresentação da página*/}
       <section className = "modos-intro">
         <span className = "modos-label">
-          TRÊS CAMINHOS. O MESMO OBJETIVO.
+          CÁLCULO DA TAXA DE DILUIÇÃO
         </span>
 
         <h1>
-            Seu cálculo, no seu ritmo.
+          Selecione o método de cálculo.
         </h1>
 
         <p>
-          Escolha o nível de controle que faz sentido para a sua análise.
+          Escolha como deseja realizar a análise da solda.
         </p>
       </section>
 

@@ -26,6 +26,7 @@ export default function Galeria({ token, onAbrirHistorico }) {
   const [soldas, setSoldas] = useState([]);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState("");
+  const [erroUpload, setErroUpload] = useState("");
   const [atualizacao, setAtualizacao] = useState(0);
 
   // Estados dos filtros
@@ -214,12 +215,11 @@ export default function Galeria({ token, onAbrirHistorico }) {
 
     if (!arquivo) return;
 
+    setErroUpload("");
+
     if (!arquivo.type.startsWith("image/")) {
-
-      alert("Selecione um arquivo de imagem.");
-
+      setErroUpload("Selecione um arquivo de imagem válido.");
       return;
-
     }
 
     setArquivoSelecionado(arquivo);
@@ -398,7 +398,7 @@ export default function Galeria({ token, onAbrirHistorico }) {
             }`}
             onClick={() => setFiltroStatus("nao-calculadas")}
           >
-            Não calculadas
+            Não analisadas
           </button>
 
         </div>
@@ -407,7 +407,7 @@ export default function Galeria({ token, onAbrirHistorico }) {
         {/* Filtros por método */}
 
         <p className="galeria-instrucao">
-          Selecionar métodos para combinar filtros:
+          Filtrar por método de cálculo:
         </p>
 
         <div className="galeria-metodos">
@@ -453,6 +453,11 @@ export default function Galeria({ token, onAbrirHistorico }) {
 
         </div>
 
+        {erroUpload && (
+          <p className="galeria-modal-erro" role="alert">
+            {erroUpload}
+          </p>
+        )}
 
         {/* Estado de carregamento */}
 
@@ -525,7 +530,7 @@ export default function Galeria({ token, onAbrirHistorico }) {
                       {solda.metodos === null
                         ? "Análises indisponíveis"
                         : solda.metodos.length === 0
-                          ? "Não calculada"
+                          ? "Não analisada"
                           : `${solda.metodos.length}/3 métodos`
                       }
 
@@ -584,7 +589,7 @@ export default function Galeria({ token, onAbrirHistorico }) {
                         className="galeria-menu-deletar"
                         onClick={() => solicitarExclusao(solda)}
                       >
-                        Deletar imagem
+                        Excluir imagem
                       </button>
 
                     </div>
@@ -609,8 +614,9 @@ export default function Galeria({ token, onAbrirHistorico }) {
           soldasFiltradas.length === 0 && (
 
             <p className="galeria-vazia">
-              Nenhuma solda encontrada.
-              Adicione uma imagem para começar.
+              {soldas.length === 0
+                ? "Nenhuma imagem cadastrada. Adicione uma imagem para iniciar a análise."
+                : "Nenhuma imagem corresponde aos filtros selecionados."}
             </p>
 
         )}
@@ -690,7 +696,7 @@ export default function Galeria({ token, onAbrirHistorico }) {
               <>
 
                 <p>
-                  Tem certeza de que deseja deletar a imagem{" "}
+                  Tem certeza de que deseja excluir a imagem{" "}
                   <strong>
                     {soldaSelecionada?.nome_exibicao}
                   </strong>?
@@ -740,7 +746,7 @@ export default function Galeria({ token, onAbrirHistorico }) {
                 {processando
                   ? "Processando..."
                   : modal === "deletar"
-                    ? "Deletar"
+                    ? "Excluir"
                     : "Salvar"
                 }
 
