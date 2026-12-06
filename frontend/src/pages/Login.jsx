@@ -1,5 +1,6 @@
 import "../styles/formularios.css";
 import "./Login.css";
+import IconeSenha from "../components/IconeSenha.jsx";
 
 import { useState } from "react";
 
@@ -12,7 +13,6 @@ export default function Login({ onCadastro, onLogin }) {
     event.preventDefault();
 
     if (!usuario.trim() || !senha.trim()) {
-      alert("Preencha o usuário e a senha.");
       return;
     }
 
@@ -34,6 +34,9 @@ export default function Login({ onCadastro, onLogin }) {
               value = {usuario}
               onChange = {(event) => setUsuario(event.target.value)}
               autoComplete = "username"
+              required
+              onInvalid={(event) => event.target.setCustomValidity("Preencha o usuário.")}
+              onInput={(event) => event.target.setCustomValidity("")}
             />
           </div>
 
@@ -47,14 +50,18 @@ export default function Login({ onCadastro, onLogin }) {
                 value = {senha}
                 onChange = {(event) => setSenha(event.target.value)}
                 autoComplete = "current-password"
+                required
+                onInvalid={(event) => event.target.setCustomValidity("Preencha a senha.")}
+                onInput={(event) => event.target.setCustomValidity("")}
               />
 
               <button
-                type = "button"
-                className = "show-password"
-                onClick = {() => setMostrarSenha(!mostrarSenha)}
+                type="button"
+                className="show-password"
+                onClick={() => setMostrarSenha(!mostrarSenha)}
+                aria-label={mostrarSenha ? "Ocultar senha" : "Mostrar senha"}
               >
-                {mostrarSenha ? "Ocultar" : "Mostrar"}
+                <IconeSenha mostrar={mostrarSenha} />
               </button>
             </div>
           </div>

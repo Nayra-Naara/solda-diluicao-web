@@ -7,18 +7,19 @@ export default function Home({ onCalcular, onExplicacao }) {
 
         <div className = "hero-text">
           <span className = "hero-tag">
-            CÁLCULO DE DILUIÇÃO DE SOLDA
+            CÁLCULO DA TAXA DE DILUIÇÃO EM SOLDAS
           </span>
 
           <h1>
-            Entenda a mistura.
+            Analise, calcule
             <br />
-            Domine a solda.
+            e compare.
           </h1>
 
           <p>
-            Da macrografia ao percentual de diluição: escolha o
-            nível de controle ideal para analisar sua solda.
+            Determine a taxa de diluição em soldas,
+            compare diferentes métodos de cálculo e
+            acompanhe seus resultados em uma única plataforma.
           </p>
 
           <div className = "hero-buttons">
@@ -46,22 +47,15 @@ export default function Home({ onCalcular, onExplicacao }) {
 
           <div className = "diagram-header">
             <span>SEÇÃO TRANSVERSAL</span>
-            <span>EXEMPLO ILUSTRATIVO</span>
           </div>
 
           <div className = "weld-diagram">
 
-            <div className = "base-metal">
-              <span>Metal base</span>
-            </div>
+            <div className="base-metal" />
 
             <div className = "weld-area">
               <span className = "ar-label">Ar</span>
               <span className = "ab-label">Ab</span>
-            </div>
-
-            <div className = "weld-reference">
-              <span>Reforço</span>
             </div>
 
           </div>
@@ -74,7 +68,7 @@ export default function Home({ onCalcular, onExplicacao }) {
 
             <span>
               <i className = "legend-beige"></i>
-              Metal base fundido (Ab)
+              Área de metal-base fundido (Ab)
             </span>
           </div>
 

@@ -146,8 +146,6 @@ function App() {
 
       setToken(resposta.token);
 
-      alert(resposta.message);
-
       setTela("home");
 
     } catch (erro) {

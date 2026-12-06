@@ -26,7 +26,7 @@ export default function Header({
         <div className = "logo-divider"></div>
 
         <span className = "logo-description">
-          TAXA DE SOLDAGEM
+          ANÁLISE DE DILUIÇÃO
         </span>
 
       </div>
@@ -52,7 +52,7 @@ export default function Header({
           className = {`nav-home ${telaAtual === "explicacao" ? "nav-active" : ""}`}
           onClick = {onExplicacao}
         >
-          Entender cálculo
+          Entender o cálculo
         </button>
 
         <button
@@ -67,7 +67,7 @@ export default function Header({
           className = {`nav-login ${telaAtual === "login" ? "nav-active" : ""}`}
           onClick = {autenticado ? onLogout : onLogin}
         >
-          {autenticado ? "Log out" : "Log in"}
+          {autenticado ? "Sair" : "Entrar"}
           <span className = "nav-arrow">➜</span>
         </button>
 

@@ -1,339 +1,1120 @@
-/*página de explicação*/
+/* Página de explicação */
 
 .explicacao-page {
-  flex: 1;
-  min-height: calc(100vh - 85px);
-  padding: 50px 5.3% 60px;
+    flex: 1;
+    min-height: calc(100vh - 85px);
+    padding: 25px 4% 30px;
 
-  background-color: #F8FBFA;
-  color: #202020;
+    box-sizing: border-box;
+
+    background-color: #F2EDE7;
+    color: #36271F;
 }
 
-/*introdução e fórmula*/
+
+/* Limitação da largura do conteúdo */
+
+.explicacao-cabecalho,
+.explicacao-intro,
+.explicacao-inferior {
+    width: 100%;
+    max-width: 1440px;
+
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+/* Cabeçalho da página */
+
+.explicacao-cabecalho {
+    margin-bottom: 24px;
+
+    text-align: center;
+}
+
+.explicacao-cabecalho h1 {
+    margin: 0 0 6px;
+
+    color: #891D25;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.explicacao-cabecalho p {
+    margin: 0;
+
+    color: #65554B;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+
+/* ========================================= */
+/* SEÇÃO SUPERIOR                            */
+/* ========================================= */
 
 .explicacao-intro {
-  display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: 7.5%;
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1.1fr)
+        minmax(0, 1fr);
 
-  margin-bottom: 95px;
+    align-items: stretch;
+    gap: 20px;
+
+    margin-bottom: 25px;
 }
 
-.section-label {
-  display: block;
-  margin-bottom: 17px;
 
-  color: #454545;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.2px;
-}
+/* Estilo geral dos cards */
 
-/*texto principal*/
-
-.explicacao-texto h1 {
-  margin-bottom: 20px;
-
-  color: #202020;
-  font-size: 36px;
-  font-weight: 600;
-  line-height: 1.15;
-}
-
-.explicacao-texto > p {
-  max-width: 450px;
-  margin-bottom: 30px;
-
-  color: #555;
-  font-size: 16px;
-  line-height: 1.5;
-}
-
-/*fórmula*/
-
-.formula-card {
-  width: 100%;
-  max-width: 620px;
-  min-height: 124px;
-  padding: 16px 24px;
-
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-
-  border-radius: 11px;
-  background-color: #FF9275;
-  color: #171717;
-}
-
-.formula-content {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
-
-.formula-symbol,
-.formula-times {
-  font-size: 27px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.fraction {
-  min-width: 200px;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-
-  font-size: 24px;
-  font-weight: 600;
-  line-height: 1.4;
-}
-
-.fraction-line {
-  width: 100%;
-  height: 1px;
-  margin: 2px 0;
-
-  background-color: #333;
-}
-
-.formula-legend {
-  margin-top: 11px;
-
-  font-size: 11px;
-  color: #36302E;
-}
-
-/*etapas das análises*/
-
-.explicacao-etapas {
-  padding-top: 0;
-}
-
-.etapas-lista {
-  display: flex;
-  flex-direction: column;
-}
-
-.etapa-item {
-  min-height: 98px;
-  padding: 19px 0;
-
-  display: flex;
-  align-items: flex-start;
-  gap: 22px;
-
-  border-bottom: 1px solid #E3E6E3;
-}
-
-.etapa-item:last-child {
-  border-bottom: none;
-}
-
-/*número de cada etapa*/
-
-.etapa-numero {
-  width: 32px;
-  height: 32px;
-  flex-shrink: 0;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  border-radius: 50%;
-  background-color: #FF9275;
-
-  color: #171717;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-/*texto de cada etapa*/
-
-.etapa-texto h2 {
-  margin-bottom: 9px;
-
-  color: #222;
-  font-size: 19px;
-  font-weight: 600;
-}
-
-.etapa-texto p {
-  color: #555;
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-/*escolher modalidades*/
-
-.calculo-cta {
-  min-height: 170px;
-  padding: 28px 32px;
-
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 30px;
-
-  border-radius: 13px;
-
-  background: linear-gradient(
-    110deg,
-    #891D25 0%,
-    #F52F1E 48%,
-    #FF794C 100%
-  );
-
-  color: white;
-}
-
-/*texto*/
-
-.cta-texto > span {
-  display: block;
-  margin-bottom: 16px;
-
-  font-size: 10px;
-  font-weight: bold;
-}
-
-.cta-texto h2 {
-  margin-bottom: 19px;
-
-  color: white;
-  font-size: 34px;
-  font-weight: 500;
-}
-
-.cta-texto p {
-  color: white;
-  font-size: 14px;
-}
-
-/*botão*/
-
-.cta-button {
-  min-width: 328px;
-  min-height: 58px;
-  padding: 0 20px;
-
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-
-  border: none;
-  border-radius: 20px;
-
-  background-color: #FFF;
-  color: #FF4B00;
-
-  font-size: 16px;
-  font-weight: 600;
-
-  transition: all 0.3s ease;
-}
-
-.cta-button:hover {
-  background-color: #FFE8DF;
-  transform: translateY(-3px);
-  box-shadow: 0 7px 18px rgba(0, 0, 0, 0.18);
-}
-
-.cta-button:active {
-  transform: scale(0.97);
-}
-
-/*icone do botão*/
-
-.cta-arrow {
-  width: 30px;
-  height: 30px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  border: 3px solid #FF4B00;
-  border-radius: 50%;
-
-  font-size: 19px;
-}
-
-/*responsividade*/
-
-@media (max-width: 1000px) {
-  .explicacao-intro {
-    grid-template-columns: 1fr;
-    gap: 45px;
-    margin-bottom: 55px;
-  }
-
-  .calculo-cta {
-    align-items: flex-start;
+.explicacao-card {
+    display: flex;
     flex-direction: column;
-  }
+    gap: 14px;
+
+    min-width: 0;
+    padding: 22px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #D5C9BD;
+    border-radius: 12px;
+
+    background-color: #FFFFFF;
 }
 
-@media (max-width: 600px) {
-  .explicacao-page {
-    padding: 35px 5% 45px;
-  }
+.explicacao-card h2,
+.explicacao-metodos h2 {
+    margin: 0;
 
-  .explicacao-texto h1 {
-    font-size: 29px;
-  }
+    color: #891D25;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.25;
+}
 
-  .formula-card {
-    padding: 16px;
-  }
+.explicacao-card p {
+    margin: 0;
 
-  .formula-content {
+    color: #55483F;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+
+/* ========================================= */
+/* DIAGRAMA DA SOLDA                         */
+/* ========================================= */
+
+.explicacao-diagrama-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    margin-top: auto;
+    margin-bottom: auto;
+    padding: 15px;
+
+    border: 1px solid #444444;
+    border-radius: 10px;
+
+    background-color: #1B1B1B;
+    color: #FFFFFF;
+}
+
+.explicacao-diagrama-header {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+
+/* Grade do diagrama */
+
+.explicacao-diagrama {
+    position: relative;
+    height: 235px;
+    overflow: hidden;
+
+    border: 1px solid #393939;
+
+    background-image:
+        linear-gradient(#393939 1px, transparent 1px),
+        linear-gradient(90deg, #393939 1px, transparent 1px);
+
+    background-size: 36px 36px;
+}
+
+
+/* Metal-base */
+
+.explicacao-metal-base {
+    position: absolute;
+    top: 50%;
+    left: 4%;
+    right: 4%;
+    height: 37%;
+
+    background-color: rgba(135, 34, 42, 0.75);
+}
+
+
+/* Regiões da solda */
+
+.explicacao-area-solda {
+    position: absolute;
+    top: 25%;
+    left: 23%;
+    width: 54%;
+    height: 50%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    border-radius:
+        50% 50% 50% 50% /
+        100% 100% 55% 55%;
+
+    background: linear-gradient(
+        to bottom,
+        #FF7950 0%,
+        #FF7950 50%,
+        #EAD8AD 50%,
+        #EAD8AD 100%
+    );
+}
+
+
+/* Identificação das áreas */
+
+.explicacao-ar,
+.explicacao-ab {
+    position: absolute;
+
+    color: #242424;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.explicacao-ar {
+    top: 19%;
+}
+
+.explicacao-ab {
+    bottom: 19%;
+}
+
+
+/* Legenda do diagrama */
+
+.explicacao-legenda {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.explicacao-legenda span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.explicacao-legenda i {
+    display: inline-block;
+    flex-shrink: 0;
+
+    width: 12px;
+    height: 12px;
+
+    border-radius: 2px;
+}
+
+.explicacao-page .legenda-reforco {
+    background-color: #FF7950;
+}
+
+.explicacao-page .legenda-metal-base {
+    background-color: #EAD8AD;
+}
+
+
+/* ========================================= */
+/* FÓRMULA                                   */
+/* ========================================= */
+
+.explicacao-page .formula-card {
+    width: 100%;
+    padding: 12px 10px;
+
+    box-sizing: border-box;
+
+    border-radius: 8px;
+
+    background-color: #F2E8DC;
+    color: #36271F;
+}
+
+.explicacao-page .formula-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.explicacao-page .formula-symbol,
+.explicacao-page .formula-times {
+    font-size: 24px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+
+/* Fração matemática */
+
+.explicacao-page .fraction {
+    min-width: 100px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.explicacao-page .fraction-line {
+    width: 100%;
+    height: 2px;
+    margin: 3px 0;
+
+    background-color: #36271F;
+}
+
+
+/* Identificação das variáveis */
+
+.formula-variaveis {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.formula-variaveis p {
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+.formula-variaveis strong {
+    color: #891D25;
+}
+
+
+/* ========================================= */
+/* EXEMPLO INTERATIVO                        */
+/* ========================================= */
+
+.explicacao-exemplo {
+    display: flex;
+    flex-direction: column;
     gap: 10px;
-  }
 
-  .formula-symbol,
-  .formula-times {
-    font-size: 19px;
-  }
+    padding-top: 12px;
 
-  .fraction {
-    min-width: 105px;
-    font-size: 19px;
-  }
+    border-top: 1px solid #D5C9BD;
+}
 
-  .formula-legend {
-    font-size: 9px;
-  }
+.explicacao-exemplo h3 {
+    margin: 0;
 
-  .etapa-item {
-    gap: 15px;
-  }
+    color: #891D25;
+    font-size: 21px;
+    font-weight: 700;
+}
 
-  .etapa-texto h2 {
-    font-size: 17px;
-  }
+.explicacao-exemplo > p {
+    font-size: 15px;
+}
 
-  .etapa-texto p {
-    font-size: 13px;
-  }
 
-  .calculo-cta {
-    padding: 25px 20px;
-  }
+/* Campos das áreas */
 
-  .cta-texto h2 {
-    font-size: 26px;
-  }
+.exemplo-campos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
 
-  .cta-button {
+.exemplo-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    min-width: 0;
+}
+
+.exemplo-campo label {
+    color: #55483F;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.exemplo-campo input {
     width: 100%;
     min-width: 0;
-    font-size: 14px;
-  }
+    padding: 9px 12px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #C9BDB2;
+    border-radius: 7px;
+
+    background-color: #FAF8F5;
+    color: #36271F;
+
+    font-size: 18px;
+}
+
+.exemplo-campo input:focus {
+    border-color: #891D25;
+    outline: 2px solid rgba(137, 29, 37, 0.15);
+}
+
+
+/* Resultado do exemplo */
+
+.exemplo-resultado {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+
+    padding: 3px 0;
+}
+
+.exemplo-resultado span {
+    color: #65554B;
+    font-size: 16px;
+}
+
+.exemplo-resultado strong {
+    color: #891D25;
+    font-size: 34px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* Barras de proporção */
+
+.explicacao-barra {
+    display: flex;
+    width: 100%;
+    height: 16px;
+    overflow: hidden;
+
+    border-radius: 5px;
+
+    background-color: #DDD2C5;
+}
+
+.explicacao-page .barra-reforco {
+    height: 100%;
+    background-color: #FF7950;
+
+    transition: width 0.3s ease;
+}
+
+.explicacao-page .barra-metal-base {
+    height: 100%;
+    background-color: #EAD8AD;
+
+    transition: width 0.3s ease;
+}
+
+
+/* ========================================= */
+/* INTERPRETAÇÃO DOS RESULTADOS              */
+/* ========================================= */
+
+.explicacao-interpretacao {
+    gap: 16px;
+}
+
+
+/* Organização dos exemplos */
+
+.interpretacao-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+
+/* Cards de menor e maior diluição */
+
+.interpretacao-item {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+
+    padding: 14px;
+
+    border: 1px solid #E5D9CC;
+    border-radius: 9px;
+
+    background-color: #FAF8F5;
+}
+
+.interpretacao-item h3 {
+    margin: 0;
+
+    color: #55483F;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.interpretacao-item p {
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+
+/* Barra e percentual */
+
+.interpretacao-proporcao {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.interpretacao-proporcao .explicacao-barra {
+    flex: 1;
+    min-width: 0;
+}
+
+.interpretacao-item strong {
+    min-width: 48px;
+
+    color: #891D25;
+    font-size: 23px;
+    font-weight: 700;
+    text-align: right;
+}
+
+
+/* Considerações sobre os resultados */
+
+.interpretacao-observacao {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    padding-top: 14px;
+
+    border-top: 1px solid #D5C9BD;
+}
+
+.interpretacao-observacao p {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+
+/* ========================================= */
+/* SEÇÃO INFERIOR                            */
+/* ========================================= */
+
+.explicacao-inferior {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+}
+
+
+/* Métodos de cálculo */
+
+.explicacao-metodos {
+    width: 100%;
+    max-width: 1200px;
+}
+
+.explicacao-metodos > h2 {
+    margin-bottom: 6px;
+
+    text-align: center;
+}
+
+.explicacao-metodos > p {
+    margin: 0 0 16px;
+
+    color: #65554B;
+    font-size: 16px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+
+/* Métodos lado a lado */
+
+.explicacao-metodos-lista {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 18px;
+}
+
+.explicacao-metodo {
+    min-width: 0;
+    overflow: hidden;
+
+    border: 1px solid #D5C9BD;
+    border-radius: 10px;
+
+    background-color: #FFFFFF;
+
+    transition: border-color 0.2s ease;
+}
+
+.explicacao-metodo.expandido {
+    border-color: #891D25;
+}
+
+
+/* Botão de cada método */
+
+.explicacao-metodo-botao {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    width: 100%;
+    min-height: 58px;
+    padding: 15px 22px;
+
+    box-sizing: border-box;
+
+    border: none;
+
+    background-color: transparent;
+    color: #36271F;
+
+    font-size: 19px;
+    font-weight: 600;
+    text-align: left;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+.explicacao-metodo-botao:hover {
+    background-color: #F5EFE9;
+}
+
+.explicacao-metodo.expandido
+.explicacao-metodo-botao {
+    background-color: #F5EFE9;
+    color: #891D25;
+}
+
+
+/* Seta de expansão */
+
+.explicacao-metodo-seta {
+    flex-shrink: 0;
+
+    color: #891D25;
+
+    transition: transform 0.25s ease;
+}
+
+.explicacao-metodo.expandido
+.explicacao-metodo-seta {
+    transform: rotate(180deg);
+}
+
+
+/* Descrição expansível do método */
+
+.explicacao-metodo-descricao {
+    padding: 18px 22px;
+
+    border-top: 1px solid #E5D9CC;
+}
+
+.explicacao-metodo-descricao[hidden] {
+    display: none;
+}
+
+.explicacao-metodo-descricao p {
+    margin: 0;
+
+    color: #55483F;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+
+/* ========================================= */
+/* BOTÃO DE NAVEGAÇÃO                        */
+/* ========================================= */
+
+.explicacao-acoes {
+    display: flex;
+    justify-content: center;
+}
+
+.explicacao-calcular {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+
+    min-height: 48px;
+    padding: 12px 26px;
+
+    border: none;
+    border-radius: 10px;
+
+    background-color: #891D25;
+    color: #FFFFFF;
+
+    font-size: 17px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.explicacao-calcular:hover {
+    background-color: #6E1720;
+    transform: translateY(-2px);
+}
+
+.explicacao-calcular:active {
+    transform: scale(0.97);
+}
+
+
+/* Acessibilidade */
+
+.explicacao-page button:focus-visible {
+    outline: 2px solid #891D25;
+    outline-offset: -3px;
+}
+
+.explicacao-page .explicacao-calcular:focus-visible {
+    outline-color: #FFFFFF;
+}
+
+
+/* ========================================= */
+/* RESPONSIVIDADE                           */
+/* ========================================= */
+
+
+/* Monitores menores */
+
+@media (max-width: 1200px) {
+
+    .explicacao-page {
+        padding: 24px 3%;
+    }
+
+    .explicacao-intro {
+        gap: 14px;
+    }
+
+    .explicacao-card {
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .explicacao-diagrama-card {
+        padding: 12px;
+    }
+
+    .explicacao-diagrama {
+        height: 210px;
+    }
+
+    .explicacao-page .formula-content {
+        gap: 8px;
+    }
+
+    .explicacao-page .formula-symbol,
+    .explicacao-page .formula-times {
+        font-size: 21px;
+    }
+
+    .explicacao-page .fraction {
+        min-width: 85px;
+        font-size: 22px;
+    }
+
+    .interpretacao-item {
+        padding: 12px;
+    }
+
+}
+
+
+/* Tablets */
+
+@media (max-width: 1050px) {
+
+    .explicacao-intro {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .explicacao-interpretacao {
+        grid-column: 1 / -1;
+    }
+
+    .interpretacao-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .explicacao-cabecalho h1 {
+        font-size: 32px;
+    }
+
+    .explicacao-metodo-botao {
+        padding: 14px 16px;
+        font-size: 17px;
+    }
+
+}
+
+
+/* Celulares */
+
+@media (max-width: 700px) {
+
+    .explicacao-page {
+        padding: 25px 5%;
+    }
+
+    .explicacao-cabecalho {
+        margin-bottom: 22px;
+    }
+
+    .explicacao-cabecalho h1 {
+        font-size: 29px;
+    }
+
+    .explicacao-cabecalho p {
+        font-size: 16px;
+    }
+
+    .explicacao-intro {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .explicacao-card {
+        padding: 18px;
+    }
+
+    .explicacao-card h2,
+    .explicacao-metodos h2 {
+        font-size: 23px;
+    }
+
+    .explicacao-diagrama {
+        height: 230px;
+    }
+
+    .interpretacao-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .explicacao-metodos-lista {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .explicacao-metodo-botao {
+        font-size: 18px;
+    }
+
+    .explicacao-metodo-descricao {
+        padding: 16px;
+    }
+
+    .explicacao-acoes {
+        width: 100%;
+    }
+
+    .explicacao-calcular {
+        width: 100%;
+    }
+
+}
+
+
+/* Telas muito estreitas */
+
+@media (max-width: 380px) {
+
+    .explicacao-card {
+        padding: 14px;
+    }
+
+    .explicacao-page .formula-content {
+        gap: 6px;
+    }
+
+    .explicacao-page .formula-symbol,
+    .explicacao-page .formula-times {
+        font-size: 19px;
+    }
+
+    .explicacao-page .fraction {
+        min-width: 75px;
+        font-size: 20px;
+    }
+
+}
+
+
+/* Preferência por movimento reduzido */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .explicacao-page * {
+        transition: none;
+    }
+
+}
+
+/* Métodos com janelas informativas flutuantes */
+
+.explicacao-metodo {
+    position: relative;
+    overflow: visible;
+
+    border: 1px solid #D5C9BD;
+    border-radius: 10px;
+
+    background-color: #FFFFFF;
+}
+
+
+/* Botão do método */
+
+.explicacao-metodo-botao {
+    min-height: 50px;
+    padding: 12px 20px;
+
+    border-radius: 9px;
+
+    color: #36271F;
+    font-size: 19px;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.explicacao-metodo-botao svg {
+    flex-shrink: 0;
+    color: #891D25;
+}
+
+.explicacao-metodo:hover,
+.explicacao-metodo.expandido {
+    border-color: #891D25;
+}
+
+.explicacao-metodo:hover .explicacao-metodo-botao,
+.explicacao-metodo.expandido .explicacao-metodo-botao {
+    background-color: #F5EFE9;
+    color: #891D25;
+}
+
+
+/* Janela informativa */
+
+.explicacao-metodo-descricao {
+    position: absolute;
+    bottom: calc(100% + 14px);
+    left: 50%;
+
+    width: 340px;
+    max-width: calc(100vw - 40px);
+    padding: 20px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #D5C9BD;
+    border-radius: 12px;
+
+    background-color: #FFFFFF;
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translate(-50%, 8px);
+
+    transition:
+        opacity 0.2s ease,
+        visibility 0.2s ease,
+        transform 0.2s ease;
+
+    z-index: 50;
+}
+
+
+/* Pequena seta da janela */
+
+.explicacao-metodo-descricao::after {
+    content: "";
+
+    position: absolute;
+    bottom: -7px;
+    left: 50%;
+
+    width: 12px;
+    height: 12px;
+
+    background-color: #FFFFFF;
+
+    border-right: 1px solid #D5C9BD;
+    border-bottom: 1px solid #D5C9BD;
+
+    transform: translateX(-50%) rotate(45deg);
+}
+
+
+/* Título da janela */
+
+.explicacao-metodo-descricao h3 {
+    margin: 0 0 10px;
+
+    color: #891D25;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+
+/* Texto da janela */
+
+.explicacao-metodo-descricao p {
+    margin: 0;
+
+    color: #55483F;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+
+/* Exibir ao navegar pelo teclado */
+
+.explicacao-metodo:focus-within
+.explicacao-metodo-descricao,
+
+.explicacao-metodo.expandido
+.explicacao-metodo-descricao {
+    opacity: 1;
+    visibility: visible;
+
+    transform: translate(-50%, 0);
+}
+
+
+/* Exibir ao passar o mouse */
+
+@media (hover: hover) {
+
+    .explicacao-metodo:hover
+    .explicacao-metodo-descricao {
+        opacity: 1;
+        visibility: visible;
+
+        transform: translate(-50%, 0);
+    }
+
+}
+
+
+/* Aproximar os métodos do conteúdo superior */
+
+.explicacao-intro {
+    margin-bottom: 18px;
+}
+
+
+/* Manter o botão de cálculo na parte inferior */
+
+.explicacao-page {
+    display: flex;
+    flex-direction: column;
+}
+
+.explicacao-inferior {
+    flex: 0 0 auto;
+    gap: 24px;
+}
+
+.explicacao-acoes {
+    order: 0;
+    margin-top: 0;
+    padding-top: 8px;
+}
+
+
+/* Responsividade */
+
+@media (max-width: 700px) {
+
+    .explicacao-metodo-descricao {
+        width: 100%;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .explicacao-metodo-descricao,
+    .explicacao-metodo-botao {
+        transition: none;
+    }
+
+}
+
+/* Ícones dos métodos de cálculo */
+
+.explicacao-metodo-nome {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.explicacao-metodo-icone {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+
+    color: #891D25;
+    shape-rendering: geometricPrecision;
 }
