@@ -137,9 +137,6 @@ function App() {
 
   // Autenticação pelo backend
   async function handleLogin(usuario, senha) {
-
-    try {
-
       const resposta = await loginUsuario(usuario, senha);
 
       sessionStorage.setItem("token", resposta.token);
@@ -147,13 +144,6 @@ function App() {
       setToken(resposta.token);
 
       setTela("home");
-
-    } catch (erro) {
-
-      alert(erro.message);
-
-    }
-
   }
 
 

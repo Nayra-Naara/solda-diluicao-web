@@ -21,3 +21,12 @@
 .login-card .register-area {
   margin-top: 25px;
 }
+
+/* Mensagem de erro de autenticação */
+
+.login-erro {
+    color: #dc2626;
+    font-size: 15px;
+    text-align: center;
+    margin: 15px 0 0;
+}

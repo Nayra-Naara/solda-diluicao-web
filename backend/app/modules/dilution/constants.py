@@ -16,7 +16,8 @@ COR_METAL_BASE = (42, 34, 135)
 
 IMAGENS_POR_METODO = {
     "manual": [
-        "01_desenho_manual.png"
+        "01_desenho_manual.png",
+        "02_areas.png"
     ],
     "semiautomatico": [
         "02_semente.png",
