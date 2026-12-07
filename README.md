@@ -86,10 +86,9 @@ O sistema pode ser executado utilizando CPU ou GPU NVIDIA.
 
 ### 2. Clonar o repositório
 
-    git clone URL_DO_REPOSITORIO
+    git clone https://github.com/Nayra-Naara/solda-diluicao-web.git
     cd solda-diluicao-web
 
-É necessário possuir permissão de acesso ao repositório.
 
 ### 3. Configurar as variáveis de ambiente
 
