@@ -4,9 +4,14 @@
     gap: 25px;
     width: 100%;
     max-width: 1100px;
+    min-height: calc(100vh - 85px);
     margin: 0 auto;
     padding: 30px 20px;
     box-sizing: border-box;
+
+    background-color: #F2EDE7;
+    box-shadow: 0 0 0 100vmax #F2EDE7;
+    clip-path: inset(0 -100vmax);
 }
 
 /* Cabeçalho */
@@ -16,7 +21,7 @@
 }
 
 .automatico-cabecalho h1 {
-    color: #891D25;
+    color: #CC4400;
     margin-bottom: 10px;
     font-size: 32px;
 }
@@ -36,7 +41,7 @@
 }
 
 .automatico-selecao button {
-    background-color: #891D25;
+    background-color: #FF6633;
     color: white;
     border: none;
     border-radius: 6px;
@@ -60,7 +65,8 @@
     justify-content: center;
     width: 100%;
     padding: 20px;
-    background-color: #EDE6DF;
+    background-color: #FFFFFF;
+    border: 1px solid #D5C9BD;
     border-radius: 10px;
     box-sizing: border-box;
 }
@@ -83,6 +89,7 @@
     justify-content: center;
     width: 100%;
     min-height: 300px;
+    background-color: #EDE6DF;
     border: 2px dashed #C9BDB2;
     border-radius: 8px;
     color: #666;
@@ -97,7 +104,7 @@
 }
 
 .automatico-acoes button {
-    background-color: #891D25;
+    background-color: #FF6633;
     color: white;
     border: none;
     border-radius: 6px;
@@ -111,7 +118,7 @@
 
 .automatico-selecao button:hover:not(:disabled),
 .automatico-acoes button:hover:not(:disabled) {
-    background-color: #6E1720;
+    background-color: #E65325;
 }
 
 /* Botões desabilitados */

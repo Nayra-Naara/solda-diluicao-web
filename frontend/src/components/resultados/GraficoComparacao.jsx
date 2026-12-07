@@ -16,15 +16,15 @@ import "./GraficoComparacao.css";
 const METODOS = {
   manual: {
     nome: "Manual",
-    cor: "#891D25"
+    cor: "#C74314"
   },
   semiautomatico: {
     nome: "Semiautomático",
-    cor: "#FF7950"
+    cor: "#FF6933"
   },
   automatico: {
     nome: "Automático",
-    cor: "#CEAE73"
+    cor: "#E5AC6D"
   }
 };
 
@@ -71,9 +71,9 @@ function GraficoComparacao({ resultados = [] }) {
           <BarChart
             data={dados}
             margin={{
-              top: 22,
+              top: 28,
               right: 8,
-              bottom: 5,
+              bottom: 8,
               left: 0
             }}
             barCategoryGap="20%"
@@ -90,7 +90,7 @@ function GraficoComparacao({ resultados = [] }) {
               dataKey="metodo"
               tick={{
                 fill: "var(--resultados-secundario)",
-                fontSize: 11
+                fontSize: 15
               }}
               tickLine={false}
               axisLine={{
@@ -106,11 +106,11 @@ function GraficoComparacao({ resultados = [] }) {
               tickFormatter={(valor) => `${valor}%`}
               tick={{
                 fill: "var(--resultados-secundario)",
-                fontSize: 11
+                fontSize: 14
               }}
               tickLine={false}
               axisLine={false}
-              width={42}
+              width={52}
             />
 
             <Tooltip
@@ -126,7 +126,7 @@ function GraficoComparacao({ resultados = [] }) {
                 backgroundColor: "var(--resultados-painel)",
                 border: "1px solid var(--resultados-borda)",
                 borderRadius: "8px",
-                fontSize: "12px"
+                fontSize: "14px"
               }}
               labelStyle={{
                 color: "var(--resultados-texto)",
@@ -157,7 +157,7 @@ function GraficoComparacao({ resultados = [] }) {
                 offset={10}
                 formatter={formatarTaxa}
                 fill="var(--resultados-texto)"
-                fontSize={12}
+                fontSize={16}
                 fontWeight={600}
               />
 
@@ -165,7 +165,7 @@ function GraficoComparacao({ resultados = [] }) {
 
             <ReferenceLine
               y={media}
-              stroke="var(--resultados-texto)"
+              stroke="#64748B"
               strokeDasharray="5 4"
               strokeWidth={1.3}
             />

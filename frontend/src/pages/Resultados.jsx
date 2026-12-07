@@ -1,8 +1,6 @@
 import ResultadoMetodo from "../components/resultados/ResultadoMetodo";
 import IndicadorMetrica from "../components/resultados/IndicadorMetrica";
 import GraficoComparacao from "../components/resultados/GraficoComparacao";
-import GraficoAreas from "../components/resultados/GraficoAreas";
-import DiferencaMetodos from "../components/resultados/DiferencaMetodos";
 import { useState } from "react";
 import { deletarAnalise } from "../services/dilution";
 
@@ -31,21 +29,23 @@ function Resultados({
   token,
   onAnaliseDeletada
 }) {
+
   // Controle da exclusão de análises
+
   const [analiseSelecionada, setAnaliseSelecionada] = useState(null);
   const [deletando, setDeletando] = useState(false);
   const [erroExclusao, setErroExclusao] = useState("");
 
-
   // Abrir confirmação de exclusão
+
   function solicitarExclusao(analise) {
 
     setErroExclusao("");
     setAnaliseSelecionada(analise);
   }
 
-
   // Cancelar exclusão
+
   function cancelarExclusao() {
 
     if (deletando) return;
@@ -54,8 +54,8 @@ function Resultados({
     setErroExclusao("");
   }
 
-
   // Confirmar exclusão
+
   async function confirmarExclusao() {
 
     if (!analiseSelecionada || deletando) return;
@@ -85,6 +85,9 @@ function Resultados({
       setDeletando(false);
     }
   }
+
+  // Indicadores estatísticos
+
   const quantidade = resultados.length;
 
   const taxas = resultados.map(
@@ -109,9 +112,8 @@ function Resultados({
     ? Math.max(...taxas) - Math.min(...taxas)
     : null;
 
-  const progresso = (quantidade / 3) * 100;
-
   return (
+
     <main className="resultados-page">
 
       {/* Cabeçalho */}
@@ -164,14 +166,20 @@ function Resultados({
           <h2>Macrografia original</h2>
 
           <div className="resultados-imagem-original">
+
             {imagem?.url ? (
+
               <img
                 src={imagem.url}
                 alt="Macrografia original da solda"
               />
+
             ) : (
+
               <span>Imagem indisponível</span>
+
             )}
+
           </div>
 
           <div className="resultados-identificacao-info">
@@ -180,79 +188,29 @@ function Resultados({
               {imagem?.nome_exibicao || "Macrografia"}
             </h3>
 
-            <div className="resultados-progresso-info">
-              <span>Análises concluídas</span>
-              <strong>{quantidade}/3</strong>
-            </div>
-
-            <div
-              className="resultados-progresso"
-              role="progressbar"
-              aria-label="Análises concluídas"
-              aria-valuemin={0}
-              aria-valuemax={3}
-              aria-valuenow={quantidade}
-            >
-              <div
-                className="resultados-progresso-barra"
-                style={{ width: `${progresso}%` }}
-              />
-            </div>
-
-            <div className="resultados-metodos-status">
-
-              {METODOS.map((metodo) => {
-                const concluido = resultados.some(
-                  (item) => item.metodo === metodo.id
-                );
-
-                return (
-                  <div
-                    className="resultados-metodo-status"
-                    key={metodo.id}
-                  >
-                    <span
-                      className={`resultados-status-ponto ${
-                        concluido ? "concluido" : "pendente"
-                      }`}
-                    />
-
-                    <span className="resultados-status-nome">
-                      {metodo.nome}
-                    </span>
-
-                    <span className="resultados-status-texto">
-                      {concluido
-                        ? "Concluído"
-                        : "Pendente"}
-                    </span>
-                  </div>
-                );
-              })}
-
-            </div>
-
           </div>
 
         </section>
 
-        {/* Gráfico e indicadores */}
+        {/* Gráfico e indicadores estatísticos */}
 
         <section className="resultados-comparacao">
 
           {quantidade >= 2 ? (
+
             <>
+
+              {/* Gráfico das taxas de diluição */}
+
               <div className="resultados-graficos-grid">
 
                 <GraficoComparacao
                   resultados={resultados}
                 />
 
-                <GraficoAreas
-                  resultados={resultados}
-                />
-
               </div>
+
+              {/* Indicadores estatísticos */}
 
               <div className="resultados-metricas-grid">
 
@@ -279,11 +237,10 @@ function Resultados({
 
               </div>
 
-              {/* Diferenças entre métodos */}
-              <DiferencaMetodos resultados={resultados} />
-              
             </>
+
           ) : (
+
             <div className="resultados-aviso">
 
               <svg
@@ -316,6 +273,7 @@ function Resultados({
               </small>
 
             </div>
+
           )}
 
         </section>
@@ -325,8 +283,6 @@ function Resultados({
       {/* Resultados individuais */}
 
       <section className="resultados-secao">
-
-        <h2>Resultados por método</h2>
 
         <div className="resultados-metodos-grid">
 
@@ -356,7 +312,6 @@ function Resultados({
         </div>
 
       </section>
-
 
       {/* Modal de confirmação de exclusão */}
 

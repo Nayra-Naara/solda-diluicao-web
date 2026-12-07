@@ -1,446 +1,309 @@
 .resultados-page {
-  --resultados-fundo: #d8cec5;
-  --resultados-painel: #ede6df;
-  --resultados-borda: #c8bab0;
-  --resultados-texto: #42302e;
-  --resultados-secundario: #695650;
-  --resultados-destaque: #891d25;
-  --resultados-coral: #ff7950;
-  --resultados-bege: #ead8ad;
-  --resultados-superficie: #dfd4ca;
-  --resultados-sucesso: #426b40;
+    --resultados-fundo: #F2EDE7;
+    --resultados-painel: #FFFFFF;
+    --resultados-borda: #D5C9BD;
+    --resultados-texto: #36271F;
+    --resultados-secundario: #65554B;
+    --resultados-destaque: #CC4400;
+    --resultados-coral: #FF7950;
+    --resultados-bege: #EAD8AD;
+    --resultados-superficie: #EDE6DF;
+    --resultados-sucesso: #426B40;
 
-  width: 100%;
-  min-height: 100vh;
+    width: 100%;
+    max-width: 1650px;
+    min-height: calc(100vh - 85px);
 
-  margin: 0;
-  padding: 24px 36px 40px;
-  box-sizing: border-box;
+    margin: 0 auto;
+    padding: 25px 30px;
+    box-sizing: border-box;
 
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
 
-  background-color: var(--resultados-fundo);
-  color: var(--resultados-texto);
+    background-color: var(--resultados-fundo);
+    color: var(--resultados-texto);
 
-  font-family: Arial, Helvetica, sans-serif;
+    font-family: Arial, Helvetica, sans-serif;
 }
+
+body:has(.resultados-page) {
+    background-color: #F2EDE7;
+}
+
 
 /* Cabeçalho */
 
 .resultados-cabecalho {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
 
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--resultados-borda);
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--resultados-borda);
 }
 
 .resultados-cabecalho-esquerda {
-  display: flex;
-  align-items: center;
-  gap: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
 
 .resultados-cabecalho h1 {
-  margin: 0;
-
-  color: var(--resultados-texto);
-  font-size: 26px;
-  font-weight: 600;
+    margin: 0;
+    color: var(--resultados-destaque);
+    font-size: 26px;
+    font-weight: bold;
 }
 
 .resultados-voltar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-  width: 38px;
-  height: 38px;
-  padding: 0;
+    width: 38px;
+    height: 38px;
+    padding: 0;
 
-  background: var(--resultados-painel);
-  color: var(--resultados-destaque);
+    background-color: var(--resultados-painel);
+    color: var(--resultados-destaque);
 
-  border: 1px solid var(--resultados-borda);
-  border-radius: 8px;
+    border: 1px solid var(--resultados-borda);
+    border-radius: 8px;
 
-  cursor: pointer;
+    cursor: pointer;
 
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
 }
 
 .resultados-voltar:hover {
-  background-color: var(--resultados-superficie);
-  border-color: var(--resultados-destaque);
+    background-color: #FFE4D6;
+    border-color: var(--resultados-destaque);
 }
 
 .resultados-voltar:focus-visible {
-  outline: 2px solid var(--resultados-destaque);
-  outline-offset: 3px;
+    outline: 2px solid var(--resultados-destaque);
+    outline-offset: 3px;
 }
 
 .resultados-contagem {
-  color: var(--resultados-secundario);
-  font-size: 13px;
+    color: var(--resultados-secundario);
+    font-size: 15px;
+    font-weight: 500;
 }
+
 
 /* Distribuição principal */
 
 .resultados-painel-superior {
-  display: grid;
+    display: grid;
 
-  grid-template-columns:
-    minmax(280px, 2fr)
-    minmax(0, 3fr);
+    grid-template-columns:
+        minmax(260px, 3fr)
+        minmax(0, 7fr);
 
-  align-items: stretch;
-  gap: 20px;
+    align-items: stretch;
+    gap: 24px;
 }
+
 
 /* Painel da macrografia original */
 
 .resultados-identificacao {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 
-  min-width: 0;
-  padding: 18px;
+    min-width: 0;
+    padding: 16px;
 
-  background-color: var(--resultados-painel);
+    background-color: var(--resultados-painel);
 
-  border: 1px solid var(--resultados-borda);
-  border-radius: 14px;
+    border: 1px solid var(--resultados-borda);
+    border-radius: 10px;
 }
 
 .resultados-identificacao > h2 {
-  margin: 0;
-
-  color: var(--resultados-texto);
-  font-size: 15px;
-  font-weight: 600;
+    margin: 0;
+    color: var(--resultados-texto);
+    font-size: 20px;
+    font-weight: bold;
 }
+
 
 /* Imagem original */
 
 .resultados-imagem-original {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-  width: 100%;
-  max-width: 640px;
-  margin: 0 auto;
+    flex: 1;
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
 
-  overflow: hidden;
-  border-radius: 8px;
+    overflow: hidden;
+    border-radius: 8px;
 }
 
 .resultados-imagem-original img {
-  display: block;
+    display: block;
 
-  width: 100%;
-  height: auto;
+    max-width: 100%;
+    max-height: 250px;
 
-  border-radius: 8px;
+    width: auto;
+    height: auto;
+
+    object-fit: contain;
+    border-radius: 6px;
 }
 
 .resultados-imagem-original span {
-  color: var(--resultados-secundario);
-  font-size: 13px;
+    color: var(--resultados-secundario);
+    font-size: 14px;
 }
 
-/* Informações da macrografia */
+
+/* Identificação da macrografia */
 
 .resultados-identificacao-info {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 
-  min-width: 0;
+    min-width: 0;
 }
 
 .resultados-identificacao-info h3 {
-  margin: 0;
-
-  color: var(--resultados-texto);
-  font-size: 18px;
-  font-weight: 600;
-
-  overflow-wrap: anywhere;
-}
-
-/* Progresso das análises */
-
-.resultados-progresso-info {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-
-  color: var(--resultados-secundario);
-  font-size: 12px;
-}
-
-.resultados-progresso-info strong {
-  color: var(--resultados-destaque);
-  font-weight: 600;
-}
-
-.resultados-progresso {
-  height: 5px;
-  width: 100%;
-
-  background-color: var(--resultados-superficie);
-  border-radius: 5px;
-
-  overflow: hidden;
-}
-
-.resultados-progresso-barra {
-  height: 100%;
-
-  background: linear-gradient(
-    90deg,
-    var(--resultados-destaque),
-    var(--resultados-coral)
-  );
-
-  border-radius: 5px;
-  transition: width 0.3s ease;
-}
-
-/* Estado de cada método */
-
-.resultados-metodos-status {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-
-  padding-top: 16px;
-  margin-top: 4px;
-
-  border-top: 1px solid var(--resultados-borda);
-}
-
-.resultados-metodo-status {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-
-  font-size: 12px;
-}
-
-.resultados-status-ponto {
-  width: 6px;
-  height: 6px;
-
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.resultados-status-ponto.concluido {
-  background-color: var(--resultados-sucesso);
-}
-
-.resultados-status-ponto.pendente {
-  background-color: #96847a;
-}
-
-.resultados-status-nome {
-  color: var(--resultados-texto);
-  text-transform: capitalize;
-}
-
-.resultados-status-texto {
-  margin-left: auto;
-
-  color: var(--resultados-secundario);
-  font-size: 11px;
+    margin: 0;
+    color: var(--resultados-texto);
+    font-size: 18px;
+    font-weight: 600;
+    text-align: center;
+    overflow-wrap: anywhere;
 }
 
 /* Painel de comparação */
 
 .resultados-comparacao {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 16px;
 
-  min-width: 0;
+    min-width: 0;
 }
 
-/* Distribuição dos gráficos */
+
+/* Gráfico das taxas de diluição */
 
 .resultados-graficos-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: stretch;
-  gap: 12px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
 
-  min-width: 0;
+    flex: 1;
+    min-width: 0;
 }
+
 
 /* Indicadores estatísticos */
 
 .resultados-metricas-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+
+    min-width: 0;
 }
 
-/* Alinhamento do painel de diferenças */
-
-.resultados-comparacao > .diferenca-metodos {
-  flex: 1;
-}
-
-.resultados-comparacao .diferenca-metodos-lista {
-  flex: 1;
-  justify-content: space-evenly;
-}
 
 /* Resultados individuais */
 
 .resultados-secao {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 
-  min-width: 0;
+    min-width: 0;
 }
 
-.resultados-secao > h2 {
-  margin: 0;
-
-  color: var(--resultados-texto);
-  font-size: 17px;
-  font-weight: 600;
-}
 
 .resultados-metodos-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+
+    align-items: stretch;
 }
 
 /* Comparação indisponível */
 
 .resultados-aviso {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
 
-  min-height: 260px;
-  padding: 24px;
+    min-height: 220px;
+    padding: 20px;
 
-  background-color: var(--resultados-painel);
+    background-color: var(--resultados-painel);
 
-  border: 1px solid var(--resultados-borda);
-  border-radius: 14px;
+    border: 1px solid var(--resultados-borda);
+    border-radius: 10px;
 
-  text-align: center;
+    text-align: center;
+    box-sizing: border-box;
 }
 
 .resultados-aviso svg {
-  color: var(--resultados-secundario);
+    color: var(--resultados-destaque);
 }
 
 .resultados-aviso h3 {
-  margin: 0;
+    margin: 0;
 
-  color: var(--resultados-texto);
-  font-size: 17px;
-  font-weight: 600;
+    color: var(--resultados-texto);
+    font-size: 18px;
+    font-weight: bold;
 }
 
 .resultados-aviso p {
-  margin: 0;
+    margin: 0;
 
-  color: var(--resultados-secundario);
-  font-size: 13px;
-  line-height: 1.5;
+    color: var(--resultados-secundario);
+    font-size: 14px;
+    line-height: 1.5;
 }
 
 .resultados-aviso small {
-  color: var(--resultados-secundario);
-  font-size: 12px;
-}
-
-/* Responsividade */
-
-@media (max-width: 1250px) {
-  .resultados-graficos-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 1100px) {
-  .resultados-page {
-    padding: 24px;
-  }
-
-  .resultados-painel-superior {
-    grid-template-columns:
-      minmax(240px, 2fr)
-      minmax(0, 3fr);
-  }
-
-  .resultados-metodos-grid {
-    gap: 14px;
-  }
-}
-
-@media (max-width: 850px) {
-  .resultados-painel-superior {
-    grid-template-columns: 1fr;
-  }
-
-  .resultados-metodos-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 600px) {
-  .resultados-page {
-    padding: 16px;
-    gap: 20px;
-  }
-
-  .resultados-cabecalho h1 {
-    font-size: 22px;
-  }
-
-  .resultados-metodos-grid,
-  .resultados-metricas-grid,
-  .resultados-graficos-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .resultados-contagem {
+    color: var(--resultados-secundario);
     font-size: 12px;
-  }
 }
+
 
 /* Modal de confirmação de exclusão */
 
 .resultados-modal-overlay {
     position: fixed;
     inset: 0;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     background-color: rgba(0, 0, 0, 0.45);
+
     padding: 20px;
     box-sizing: border-box;
     z-index: 1000;
@@ -453,26 +316,32 @@
     display: flex;
     flex-direction: column;
     gap: 18px;
+
     width: 100%;
     max-width: 450px;
     max-height: 90vh;
+
     overflow-y: auto;
     padding: 30px;
+
     background-color: #FFFFFF;
+
+    border: 1px solid var(--resultados-borda);
     border-radius: 12px;
+
     box-sizing: border-box;
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
 }
 
 .resultados-modal h2 {
     margin: 0;
-    color: #891D25;
+    color: var(--resultados-destaque);
     font-size: 24px;
 }
 
 .resultados-modal p {
     margin: 0;
-    color: #333333;
+    color: var(--resultados-texto);
     font-size: 15px;
     line-height: 1.6;
 }
@@ -481,7 +350,7 @@
 /* Aviso de exclusão */
 
 .resultados-modal .resultados-modal-aviso {
-    color: #777777;
+    color: var(--resultados-secundario);
     font-size: 13px;
 }
 
@@ -490,10 +359,13 @@
 
 .resultados-modal .resultados-modal-erro {
     padding: 10px 12px;
+
     background-color: #FEE2E2;
     border-radius: 6px;
+
     color: #B91C1C;
     font-size: 14px;
+
     overflow-wrap: anywhere;
 }
 
@@ -504,14 +376,18 @@
     display: flex;
     justify-content: flex-end;
     gap: 12px;
+
     margin-top: 8px;
 }
 
 .resultados-modal-acoes button {
     padding: 10px 20px;
+
     border-radius: 6px;
+
     font-size: 14px;
     font-weight: 600;
+
     cursor: pointer;
     transition: background-color 0.2s;
 }
@@ -521,25 +397,27 @@
 
 .resultados-modal-cancelar {
     background-color: transparent;
-    border: 1px solid #891D25;
-    color: #891D25;
+
+    border: 1px solid var(--resultados-destaque);
+    color: var(--resultados-destaque);
 }
 
 .resultados-modal-cancelar:hover:not(:disabled) {
-    background-color: #EDE6DF;
+    background-color: #FFE4D6;
 }
 
 
 /* Botão de deletar */
 
 .resultados-modal-deletar {
-    background-color: #891D25;
-    border: 1px solid #891D25;
+    background-color: #B91C1C;
+    border: 1px solid #B91C1C;
     color: #FFFFFF;
 }
 
 .resultados-modal-deletar:hover:not(:disabled) {
-    background-color: #6E1720;
+    background-color: #991B1B;
+    border-color: #991B1B;
 }
 
 
@@ -552,6 +430,70 @@
 
 
 /* Responsividade */
+
+@media (max-width: 1100px) {
+
+    .resultados-page {
+        padding: 20px;
+    }
+
+    .resultados-painel-superior {
+        grid-template-columns:
+            minmax(240px, 2fr)
+            minmax(0, 3fr);
+    }
+
+    .resultados-metodos-grid {
+        gap: 12px;
+    }
+}
+
+
+@media (max-width: 850px) {
+
+    .resultados-painel-superior {
+        grid-template-columns: 1fr;
+    }
+
+    .resultados-metodos-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .resultados-imagem-original img {
+        max-height: 250px;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .resultados-page {
+        padding: 16px;
+        gap: 16px;
+    }
+
+    .resultados-cabecalho h1 {
+        font-size: 24px;
+    }
+
+    .resultados-metodos-grid,
+    .resultados-metricas-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .resultados-contagem {
+        font-size: 12px;
+    }
+
+    .resultados-imagem-original img {
+        max-height: 220px;
+    }
+
+    .resultados-secao > h2 {
+        font-size: 18px;
+    }
+}
+
 
 @media (max-width: 480px) {
 

@@ -36,7 +36,7 @@
 .explicacao-cabecalho h1 {
     margin: 0 0 6px;
 
-    color: #891D25;
+    color: #C43D00;
     font-size: 36px;
     font-weight: 700;
     line-height: 1.2;
@@ -91,7 +91,7 @@
 .explicacao-metodos h2 {
     margin: 0;
 
-    color: #891D25;
+    color: #C43D00;
     font-size: 24px;
     font-weight: 700;
     line-height: 1.25;
@@ -315,7 +315,7 @@
 }
 
 .formula-variaveis strong {
-    color: #891D25;
+    color: #C43D00;
 }
 
 
@@ -336,7 +336,7 @@
 .explicacao-exemplo h3 {
     margin: 0;
 
-    color: #891D25;
+    color: #C43D00;
     font-size: 21px;
     font-weight: 700;
 }
@@ -385,8 +385,8 @@
 }
 
 .exemplo-campo input:focus {
-    border-color: #891D25;
-    outline: 2px solid rgba(137, 29, 37, 0.15);
+    border-color: #C43D00;
+    outline: 2px solid rgba(196, 61, 0, 0.15);
 }
 
 
@@ -407,7 +407,7 @@
 }
 
 .exemplo-resultado strong {
-    color: #891D25;
+    color: #C43D00;
     font-size: 34px;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
@@ -505,7 +505,7 @@
 .interpretacao-item strong {
     min-width: 48px;
 
-    color: #891D25;
+    color: #C43D00;
     font-size: 23px;
     font-weight: 700;
     text-align: right;
@@ -587,7 +587,7 @@
 }
 
 .explicacao-metodo.expandido {
-    border-color: #891D25;
+    border-color: #C43D00;
 }
 
 
@@ -626,7 +626,7 @@
 .explicacao-metodo.expandido
 .explicacao-metodo-botao {
     background-color: #F5EFE9;
-    color: #891D25;
+    color: #C43D00;
 }
 
 
@@ -635,7 +635,7 @@
 .explicacao-metodo-seta {
     flex-shrink: 0;
 
-    color: #891D25;
+    color: #C43D00;
 
     transition: transform 0.25s ease;
 }
@@ -688,7 +688,7 @@
     border: none;
     border-radius: 10px;
 
-    background-color: #891D25;
+    background-color: #C43D00;
     color: #FFFFFF;
 
     font-size: 17px;
@@ -702,7 +702,7 @@
 }
 
 .explicacao-calcular:hover {
-    background-color: #6E1720;
+    background-color: #E65B30;
     transform: translateY(-2px);
 }
 
@@ -714,7 +714,7 @@
 /* Acessibilidade */
 
 .explicacao-page button:focus-visible {
-    outline: 2px solid #891D25;
+    outline: 2px solid #C43D00;
     outline-offset: -3px;
 }
 
@@ -935,18 +935,18 @@
 
 .explicacao-metodo-botao svg {
     flex-shrink: 0;
-    color: #891D25;
+    color: #C43D00;
 }
 
 .explicacao-metodo:hover,
 .explicacao-metodo.expandido {
-    border-color: #891D25;
+    border-color: #C43D00;
 }
 
 .explicacao-metodo:hover .explicacao-metodo-botao,
 .explicacao-metodo.expandido .explicacao-metodo-botao {
     background-color: #F5EFE9;
-    color: #891D25;
+    color: #C43D00;
 }
 
 
@@ -1011,7 +1011,7 @@
 .explicacao-metodo-descricao h3 {
     margin: 0 0 10px;
 
-    color: #891D25;
+    color: #C43D00;
     font-size: 20px;
     font-weight: 700;
 }
@@ -1115,6 +1115,6 @@
     height: 24px;
     flex-shrink: 0;
 
-    color: #891D25;
+    color: #C43D00;
     shape-rendering: geometricPrecision;
 }

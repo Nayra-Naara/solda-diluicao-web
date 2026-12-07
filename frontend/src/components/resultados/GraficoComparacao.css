@@ -20,7 +20,7 @@
   margin: 0;
 
   color: var(--resultados-texto);
-  font-size: 15px;
+  font-size: 20px;
   font-weight: 600;
 }
 
@@ -43,7 +43,7 @@
   padding-top: 4px;
 
   color: var(--resultados-secundario);
-  font-size: 12px;
+  font-size: 15px;
 }
 
 .grafico-comparacao-media-linha {
@@ -51,7 +51,7 @@
 
   width: 24px;
 
-  border-top: 2px dashed var(--resultados-texto);
+  border-top: 2px dashed #64748B;
 }
 
 .grafico-comparacao-media strong {
@@ -71,6 +71,6 @@
   }
 
   .grafico-comparacao-media {
-    font-size: 11px;
+    font-size: 13px;
   }
 }

@@ -204,10 +204,43 @@ def calculo_manual(
             detail=str(erro)
         )
 
+    # Recorte da imagem das áreas para padronizar a visualização
+    caminho = (
+        PASTA_IMAGENS
+        / str(user_id)
+        / imagem.nome_arquivo
+    )
+
+    img_original = cv2.imread(
+        str(caminho),
+        cv2.IMREAD_GRAYSCALE
+    )
+
+    img_areas_recortada = img_areas.copy()
+
+    if img_original is not None:
+
+        try:
+            _, _, linha_ruido = remover_ruido(img_original)
+
+            # Ajuste da coordenada para a resolução da imagem manual
+            altura_original = img_original.shape[0]
+            altura_manual = img_areas.shape[0]
+
+            linha_corte = round(
+                linha_ruido * altura_manual / altura_original
+            )
+
+            if 0 < linha_corte < altura_manual:
+                img_areas_recortada = img_areas[:linha_corte, :].copy()
+
+        except (ValueError, cv2.error):
+            pass
+
     # Imagens que serão armazenadas
     imagens = {
         "01_desenho_manual.png": img_desenho,
-        "02_areas.png": img_areas
+        "02_areas.png": img_areas_recortada
     }
 
     # Criação do registro da análise

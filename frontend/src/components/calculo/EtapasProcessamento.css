@@ -4,13 +4,14 @@
     gap: 20px;
     width: 100%;
     padding: 20px;
-    background-color: #EDE6DF;
+    background-color: #FFFFFF;
+    border: 1px solid #D5C9BD;
     border-radius: 10px;
     box-sizing: border-box;
 }
 
 .etapas-processamento h2 {
-    color: #891D25;
+    color: #CC4400;
     text-align: center;
     margin: 0;
 }
@@ -49,7 +50,7 @@
     display: block;
     min-width: 0;
     max-width: calc(100% - 110px);
-    max-height: 450px;
+    max-height: 350px;
     width: auto;
     height: auto;
     object-fit: contain;
@@ -62,7 +63,7 @@
     flex-shrink: 0;
     width: 40px;
     height: 40px;
-    background-color: #891D25;
+    background-color: #FF6633;
     color: white;
     border: none;
     border-radius: 6px;
@@ -71,7 +72,7 @@
 }
 
 .etapas-processamento-visualizacao button:hover:not(:disabled) {
-    background-color: #6E1720;
+    background-color: #E65325;
 }
 
 .etapas-processamento-visualizacao button:disabled {
@@ -97,7 +98,7 @@
     width: 140px;
     padding: 8px;
     background-color: white;
-    border: 2px solid transparent;
+    border: 2px solid #EDE6DF;
     border-radius: 8px;
     cursor: pointer;
     box-sizing: border-box;
@@ -119,12 +120,12 @@
 }
 
 .etapa-miniatura:hover {
-    border-color: #891D25;
+    border-color: #FF6633;
 }
 
 .etapa-miniatura.ativa {
-    border-color: #891D25;
-    background-color: #EAD8AD;
+    border-color: #FF6633;
+    background-color: #FFE4D6;
 }
 
 /* Estado sem imagens */

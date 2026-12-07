@@ -5,8 +5,8 @@
   min-height: calc(100vh - 85px);
   padding: 75px 5.3%;
 
-  background-color: #F8FBFA;
-  color: #252525;
+  background-color: #F2EDE7;
+  color: #36271F;
 }
 
 /*título e apresentação*/
@@ -21,7 +21,7 @@
 
   font-size: 14px;
   font-weight: 600;
-  color: #FF9574;
+  color: #B94B24;
 }
 
 .modos-intro h1 {
@@ -30,11 +30,12 @@
   font-size: 39px;
   font-weight: 600;
   line-height: 1.2;
+  color: #B94B24;
 }
 
 .modos-intro p {
-  font-size: 15px;
-  color: #252525;
+  font-size: 18px;
+  color: #65554B;
 }
 
 /*cards das modalidades*/
@@ -88,12 +89,12 @@
 .modo-card-conteudo h2 {
   margin-bottom: 14px;
 
-  font-size: 27px;
-  font-weight: 500;
+  font-size: 30px;
+  font-weight: 600;
 }
 
 .modo-card-conteudo p {
-  font-size: 13px;
+  font-size: 17px;
   font-weight: 400;
   line-height: 1.5;
 }

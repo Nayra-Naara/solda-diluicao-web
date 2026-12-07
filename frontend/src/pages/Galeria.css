@@ -1,7 +1,7 @@
 .galeria-page {
   min-height: calc(100vh - 79px);
-  background: linear-gradient(110deg, #8F2027, #FF3826, #FF704D);
-  color: white;
+  background: #F2EDE7;
+  color: #36271F;
   padding: 42px 5.2%;
 }
 
@@ -12,8 +12,9 @@
 }
 
 .galeria-titulo {
-  font-size: 40px;
-  font-weight: 500;
+  color: #B94B24;
+  font-size: 36px;
+  font-weight: 700;
   margin: 0 0 14px;
 }
 
@@ -26,10 +27,10 @@
 
 .filtro-status,
 .filtro-metodo {
-  border: 2px solid #F1D8A8;
+  border: 2px solid #B94B24;
   border-radius: 30px;
   background: transparent;
-  color: #F1D8A8;
+  color: #B94B24;
   font-size: 16px;
   font-weight: 600;
   padding: 9px 28px;
@@ -39,18 +40,21 @@
 
 .filtro-status.selecionado,
 .filtro-metodo.selecionado {
-  background: #F1D8A8;
-  color: #FF3826;
+  background: #FF7950;
+  border-color: #FF7950;
+  color: #FFFFFF;
 }
 
 .filtro-status:hover,
 .filtro-metodo:hover {
-  background: #F1D8A8;
-  color: #FF3826;
+  background: #FF7950;
+  border-color: #FF7950;
+  color: #FFFFFF;
 }
 
 .galeria-instrucao {
   margin: 18px 0 16px;
+  color: #65554B;
   font-size: 16px;
   font-weight: 500;
 }
@@ -63,8 +67,8 @@
   border: none;
   border-radius: 25px;
   padding: 12px 24px;
-  background: white;
-  color: #E6382B;
+  background: #FF7950;
+  color: #FFFFFF;
   font-size: 15px;
   font-weight: 700;
   cursor: pointer;
@@ -72,8 +76,9 @@
 }
 
 .botao-adicionar-imagem:hover {
+  background: #E85D35;
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
 }
 
 .galeria-cards {
@@ -85,10 +90,10 @@
 .galeria-card {
   min-width: 0;
   padding: 27px 25px 22px;
-  border: none;
+  border: 1px solid #D5C9BD;
   border-radius: 12px;
-  background: #F8FBFA;
-  color: #202020;
+  background: #FFFFFF;
+  color: #36271F;
   text-align: left;
   cursor: pointer;
   transition: transform 0.25s, box-shadow 0.25s;
@@ -96,7 +101,7 @@
 
 .galeria-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.12);
 }
 
 .galeria-card-imagem {

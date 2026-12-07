@@ -7,6 +7,11 @@
     margin: 0 auto;
     padding: 30px 20px;
     box-sizing: border-box;
+    color: #36271F;
+}
+
+body:has(.manual-page) {
+    background-color: #F2EDE7;
 }
 
 /* Cabeçalho */
@@ -16,7 +21,7 @@
 }
 
 .manual-cabecalho h1 {
-    color: #891D25;
+    color: #C43D00;
     margin-bottom: 10px;
     font-size: 32px;
 }
@@ -61,7 +66,8 @@
     gap: 25px;
     width: 100%;
     padding: 20px;
-    background-color: #EDE6DF;
+    background-color: #FFFFFF;
+    border: 1px solid #D5C9BD;
     border-radius: 10px;
     box-sizing: border-box;
 }
@@ -134,4 +140,15 @@
         width: 100%;
         min-width: 0;
     }
+}
+
+.manual-selecao button,
+.manual-acoes button {
+    background-color: #FF7950;
+    color: #FFFFFF;
+}
+
+.manual-selecao button:hover:not(:disabled),
+.manual-acoes button:hover:not(:disabled) {
+    background-color: #E65B30;
 }

@@ -26,7 +26,18 @@ export default function EtapasProcessamento({ imagens }) {
             .replace(/\.[^.]+$/, "")
             .replace(/_/g, " ");
 
-        return texto.charAt(0).toUpperCase() + texto.slice(1);
+        const nomes = {
+            "crop": "Recorte",
+            "semente": "Semente",
+            "segmentacao": "Segmentação",
+            "linha": "Linha",
+            "areas": "Áreas",
+            "desenho manual": "Desenho manual"
+        };
+
+        return nomes[texto] || (
+            texto.charAt(0).toUpperCase() + texto.slice(1)
+        );
     }
 
     function etapaAnterior() {
